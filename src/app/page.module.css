@@ -83,7 +83,7 @@
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.3s ease;
-  min-width: 120px;
+  min-width: 160px;
   position: relative;
 }
 
@@ -157,7 +157,7 @@
 }
 
 .statLabel {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -166,7 +166,7 @@
 }
 
 .statValue {
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 800;
 }
 
@@ -706,12 +706,12 @@
   }
 
   .statLabel {
-    font-size: 0.55rem;
+    font-size: 0.65rem;
     margin-bottom: 0.1rem;
   }
 
   .statValue {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
   }
 
   .dropdownArrow {
