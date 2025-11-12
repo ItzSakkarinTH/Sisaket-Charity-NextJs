@@ -25,13 +25,8 @@ export default function Home() {
           
           <div className={styles.headerRight}>
             <div className={styles.stats}>
-              <div className={styles.statItem}>
-                <span className={styles.statLabel}>ระยะเวลา: 29,033 ตัว</span>
-              </div>
-              <div className={styles.statItem}>
-                <span className={styles.statLabel}>เขียวโกหรัก: 29,033 ตัว</span>
-                <span className={styles.statValue}>ระหว่า: 85,748,554 ที่สั่ง</span>
-                <span className={styles.statValue}>ซื้อ: 1777 รายการ</span>
+              <div className={styles.statItem} title="เสื้อที่ขายได้: 29,033 ตัว&#10;รายได้: 5,748,554 บาท&#10;จำนวนคำสั่งซื้อ: 1,777 รายการ">
+                <span className={styles.statLabel}>ขายได้: 29,033 ตัว</span>
               </div>
             </div>
           </div>
@@ -76,31 +71,31 @@ export default function Home() {
               <div className={styles.statsCards}>
                 <div className={styles.statsCard}>
                   <h3>29033 ตัว</h3>
-                  <p>เขียวโครหัส (ระบบก่อนสิ้น)</p>
+                  <p>เสื้อที่ขายได้ (รวมทั้งสิ้น)</p>
                 </div>
                 <div className={styles.statsCard}>
                   <h3>1777 ออร์เดอร์</h3>
-                  <p>ซ้าเมอบออร์เดอร์ (ระบบก่อนสิ้น)</p>
+                  <p>จำนวนออร์เดอร์ (รวมทั้งสิ้น)</p>
                 </div>
               </div>
 
               <div className={styles.colorSection}>
-                <button className={styles.colorBtn}>เสื้อสีแบบสี</button>
+                <button className={styles.colorBtn}>เสื้อปกติ</button>
                 <div className={styles.colorInfo}>
-                  <p>เขียวโครหัส: 23733 ตัว</p>
-                  <p>ซ้าเมอบออร์เดอร์: 1459 รายการ</p>
+                  <p>เสื้อที่ขายได้: 23733 ตัว</p>
+                  <p>จำนวนออร์เดอร์: 1459 รายการ</p>
                 </div>
               </div>
 
               <div className={styles.colorSection}>
-                <button className={styles.colorBtn}>เสื้อสีโทนขาว</button>
+                <button className={styles.colorBtn}>เสื้อไว้ทุกข์</button>
                 <div className={styles.colorInfo}>
-                  <p>เขียวโครหัส: 3298 ตัว</p>
-                  <p>ซ้าเมอบออร์เดอร์: 318 รายการ</p>
+                  <p>จำนวนเสื้อ: 3298 ตัว</p>
+                  <p>จำนวนออร์เดอร์: 318 รายการ</p>
                 </div>
               </div>
 
-              <h3 className={styles.sizeTitle}>จำนวนเสื้อแต่ละไซส์ (ระบบก่อนสิ้น)</h3>
+              <h3 className={styles.sizeTitle}>จำนวนเสื้อแต่ละไซส์ (รวมทั้งสิ้น)</h3>
 
               <div className={styles.sizeGrid}>
                 <button className={styles.sizeBtn}>L: 9608 ตัว</button>
@@ -133,7 +128,7 @@ export default function Home() {
                 <button className={styles.sizeBtn}>8XL: 1 ตัว</button>
               </div>
 
-              <h3 className={styles.sizeTitle}>จำนวนเสื้อแต่ละไซส์ - เสื้อสีโทนขาว</h3>
+              <h3 className={styles.sizeTitle}>จำนวนเสื้อแต่ละไซส์ - เสื้อไว้ทุกข์</h3>
 
               <div className={styles.sizeGrid}>
                 <button className={styles.sizeBtn}>L: 845 ตัว</button>
