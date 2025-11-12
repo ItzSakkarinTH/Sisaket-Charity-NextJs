@@ -11,22 +11,37 @@ export default function Home() {
       <header className={styles.header}>
         <div className={styles.headerContent}>
           <div className={styles.logoSection}>
-            {/* ใส่โลโก้ของคุณที่นี่ */}
-            <div className={styles}>
+            <div className={styles.logoContainer}>
               <ImageLogo
                 src="/images/site-logo.png"
-                alt="Site Logo"
+                alt="หอการค้าจังหวัดศรีสะเกษ"
                 width={128}
                 height={40.5}
                 className={styles.logoImage}
               />
+              <div className={styles.logoText}>
+                <h2>หอการค้าจังหวัดศรีสะเกษ</h2>
+                <p>ร่วมกับบริษัทประชารัฐรักสามัคคีศรีสะเกษ</p>
+              </div>
             </div>
           </div>
           
           <div className={styles.headerRight}>
-            <div className={styles.stats}>
-              <div className={styles.statItem} title="เสื้อที่ขายได้: 29,033 ตัว&#10;รายได้: 5,748,554 บาท&#10;จำนวนคำสั่งซื้อ: 1,777 รายการ">
-                <span className={styles.statLabel}>ขายได้: 29,033 ตัว</span>
+            <div className={styles.statsDropdown}>
+              <div className={styles.mainStat}>
+                <span className={styles.statLabel}>เสื้อที่ขายได้</span>
+                <span className={styles.statValue}>29,033 ตัว</span>
+                <span className={styles.dropdownArrow}>▼</span>
+              </div>
+              <div className={styles.dropdownContent}>
+                <div className={styles.dropdownItem}>
+                  <span className={styles.dropdownLabel}>รายได้รวม</span>
+                  <span className={styles.dropdownValue}>5,748,554 บาท</span>
+                </div>
+                <div className={styles.dropdownItem}>
+                  <span className={styles.dropdownLabel}>คำสั่งซื้อทั้งหมด</span>
+                  <span className={styles.dropdownValue}>1,777 รายการ</span>
+                </div>
               </div>
             </div>
           </div>
@@ -48,50 +63,95 @@ export default function Home() {
             </div>
             
             <div className={styles.textSection}>
-              <h1 className={styles.mainTitle}>เสื้อเฉลิมฉลองเมือง 243 ปี</h1>
-
-              <button className={styles.loginPrompt}>
-                เข้าสู่ระบบเพื่อสั่งซื้อเสื้อ
-              </button>
-
-              <div className={styles.description}>
-                <p>
-                  หอการค้าจังหวัดศรีสะเกษร่วมกับบริษัทประชารัฐรักสามัคคีศรีสะเกษ (วิสาหกิจเพื่อสังคม) จำกัด จัดจำหน่ายเสื้อสู่ขวัญบ้าน บายศรีเมือง รุ่งเรือง 243 ปี
-                </p>
-                <p>
-                  โดยรายได้จากการขายเสื้อหลังหักค่าใช้จ่าย จะนำมาเป็นเงินจัดงาน สู่ขวัญบ้าน บายศรีเมือง รุ่งเรือง 243 ปี
-                </p>
-                <p>
-                  ค่าจัดส่ง ตัวแรก 50 บาท ตัวถัดไปเพิ่มตัวละ 10 บาท
-                </p>
+              <div className={styles.officialBadge}>
+                <span>โครงการทางการ</span>
+              </div>
+              <h1 className={styles.mainTitle}>เสื้อเฉลิมฉลองเมืองศรีสะเกษ 243 ปี</h1>
+              <div className={styles.subtitle}>
+                <p>โครงการ "สู่ขวัญบ้าน บายศรีเมือง รุ่งเรือง 243 ปี"</p>
               </div>
 
-              <h2 className={styles.statsTitle}>สถิติรายกาเสื้อ</h2>
+              <div className={styles.actionButtons}>
+                <button className={styles.primaryBtn}>
+                  เข้าสู่ระบบเพื่อสั่งซื้อ
+                </button>
+                <button className={styles.secondaryBtn}>
+                  ดูรายละเอียดเพิ่มเติม
+                </button>
+              </div>
+
+              <div className={styles.officialInfo}>
+                <div className={styles.infoCard}>
+                  <h3>วัตถุประสงค์โครงการ</h3>
+                  <p>
+                    หอการค้าจังหวัดศรีสะเกษร่วมกับบริษัทประชารัฐรักสามัคคีศรีสะเกษ (วิสาหกิจเพื่อสังคม) จำกัด 
+                    จัดจำหน่ายเสื้อเฉลิมฉลองเมืองศรีสะเกษครบรอบ 243 ปี
+                  </p>
+                </div>
+                <div className={styles.infoCard}>
+                  <h3>การใช้ประโยชน์</h3>
+                  <p>
+                    รายได้จากการจำหน่ายเสื้อหลังหักค่าใช้จ่าย จะนำมาใช้ในการจัดงานเฉลิมฉลอง 
+                    "สู่ขวัญบ้าน บายศรีเมือง รุ่งเรือง 243 ปี"
+                  </p>
+                </div>
+                <div className={styles.shippingInfo}>
+                  <h4>ค่าจัดส่ง</h4>
+                  <p>ตัวแรก 50 บาท | ตัวถัดไปเพิ่มตัวละ 10 บาท</p>
+                </div>
+              </div>
+
+              <h2 className={styles.statsTitle}>สถิติการจำหน่าย</h2>
 
               <div className={styles.statsCards}>
                 <div className={styles.statsCard}>
-                  <h3>29033 ตัว</h3>
+                  <div className={styles.statsIcon}>👕</div>
+                  <h3>29,033 ตัว</h3>
                   <p>เสื้อที่ขายได้ (รวมทั้งสิ้น)</p>
                 </div>
                 <div className={styles.statsCard}>
-                  <h3>1777 ออร์เดอร์</h3>
-                  <p>จำนวนออร์เดอร์ (รวมทั้งสิ้น)</p>
+                  <div className={styles.statsIcon}>📋</div>
+                  <h3>1,777 รายการ</h3>
+                  <p>จำนวนออร์เดอร์  (รวมทั้งสิ้น)</p>
                 </div>
               </div>
 
-              <div className={styles.colorSection}>
-                <button className={styles.colorBtn}>เสื้อปกติ</button>
-                <div className={styles.colorInfo}>
-                  <p>เสื้อที่ขายได้: 23733 ตัว</p>
-                  <p>จำนวนออร์เดอร์: 1459 รายการ</p>
-                </div>
-              </div>
-
-              <div className={styles.colorSection}>
-                <button className={styles.colorBtn}>เสื้อไว้ทุกข์</button>
-                <div className={styles.colorInfo}>
-                  <p>จำนวนเสื้อ: 3298 ตัว</p>
-                  <p>จำนวนออร์เดอร์: 318 รายการ</p>
+              <div className={styles.categorySection}>
+                <h3>แยกตามประเภท</h3>
+                <div className={styles.categoryGrid}>
+                  <div className={styles.categoryCard}>
+                    <div className={styles.categoryHeader}>
+                      <span className={styles.categoryIcon}>🎨</span>
+                      <h4>เสื้อสีปกติ</h4>
+                    </div>
+                    <div className={styles.categoryStats}>
+                      <div className={styles.statRow}>
+                        <span>เสื้อที่ขายได้:</span>
+                        <strong>23,733 ตัว</strong>
+                      </div>
+                      <div className={styles.statRow}>
+                        <span>จำนวนออร์เดอร์:</span>
+                        <strong>1,459 รายการ</strong>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className={styles.categoryCard}>
+                    <div className={styles.categoryHeader}>
+                      <span className={styles.categoryIcon}>⚫</span>
+                      <h4>เสื้อไว้ทุกข์</h4>
+                    </div>
+                    <div className={styles.categoryStats}>
+                      <div className={styles.statRow}>
+                        <span>เสื้อที่ขายได้:</span>
+                        <strong>3,298 ตัว</strong>
+                      </div>
+                      <div className={styles.statRow}>
+                        <span>จำนวนออร์เดอร์:</span>
+                        <strong>318 รายการ</strong>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
