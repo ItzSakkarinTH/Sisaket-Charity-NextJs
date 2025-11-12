@@ -77,7 +77,9 @@ export default function Home() {
 
               <div className={styles.projectInfo}>
                 <div className={styles.simpleCard}>
-                  <div className={styles.cardIcon}>🎯</div>
+                  <div className={styles.cardIcon}>
+                    <Image src="/icons/goal.png" alt="" width={32} height={32} />
+                  </div>
                   <div>
                     <h3>วัตถุประสงค์</h3>
                     <p>หอการค้าจังหวัดศรีสะเกษร่วมกับบริษัทประชารัฐรักสามัคคีศรีสะเกษ (วิสาหกิจเพื่อสังคม) จำกัด จัดจำหน่ายเสื้อสู่ขวัญบ้าน บายศรีเมือง รุ่งเรือง 243 ปี</p>
@@ -85,7 +87,9 @@ export default function Home() {
                 </div>
                 
                 <div className={styles.simpleCard}>
-                  <div className={styles.cardIcon}>💰</div>
+                  <div className={styles.cardIcon}>
+                    <Image src="/icons/utilization.png" alt="" width={32} height={32} />
+                  </div>
                   <div>
                     <h3>การใช้ประโยชน์</h3>
                     <p>โดยรายได้จากการขายเสื้อหลังหักค่าใช้จ่าย จะนำมาเป็นเงินจัดงาน สู่ขวัญบ้าน บายศรีเมือง รุ่งเรือง 243 ปี</p>
@@ -93,7 +97,9 @@ export default function Home() {
                 </div>
                 
                 <div className={styles.simpleCard}>
-                  <div className={styles.cardIcon}>🚚</div>
+                  <div className={styles.cardIcon}>
+                    <Image src="/icons/delivery-truck.png" alt="" width={32} height={32} />
+                  </div>
                   <div>
                     <h3>ค่าจัดส่ง</h3>
                     <p>ค่าจัดส่ง ตัวแรก 50 บาท ตัวถัดไปเพิ่มตัวละ 10 บาท</p>
@@ -105,12 +111,10 @@ export default function Home() {
 
               <div className={styles.statsCards}>
                 <div className={styles.statsCard}>
-                  <div className={styles.statsIcon}>👕</div>
                   <h3>29,033 ตัว</h3>
                   <p>เสื้อที่ขายได้ (รวมทั้งสิ้น)</p>
                 </div>
                 <div className={styles.statsCard}>
-                  <div className={styles.statsIcon}>📋</div>
                   <h3>1,777 รายการ</h3>
                   <p>จำนวนออร์เดอร์  (รวมทั้งสิ้น)</p>
                 </div>
@@ -121,7 +125,9 @@ export default function Home() {
                 <div className={styles.categoryGrid}>
                   <div className={styles.categoryCard}>
                     <div className={styles.categoryHeader}>
-                      <span className={styles.categoryIcon}>🎨</span>
+                      <span className={styles.categoryIcon}>
+                        <Image src="/icons/tshirt.png" alt="" width={28} height={28} />
+                      </span>
                       <h4>เสื้อสีปกติ</h4>
                     </div>
                     <div className={styles.categoryStats}>
@@ -138,7 +144,9 @@ export default function Home() {
                   
                   <div className={styles.categoryCard}>
                     <div className={styles.categoryHeader}>
-                      <span className={styles.categoryIcon}>⚫</span>
+                      <span className={styles.categoryIcon}>
+                        <Image src="/icons/shirt.png" alt="" width={28} height={28} />
+                      </span>
                       <h4>เสื้อไว้ทุกข์</h4>
                     </div>
                     <div className={styles.categoryStats}>
