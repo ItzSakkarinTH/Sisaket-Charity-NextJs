@@ -40,7 +40,7 @@ export default function Home() {
                 </div>
                 <div className={styles.dropdownItem}>
                   <span className={styles.dropdownLabel}>คำสั่งซื้อทั้งหมด</span>
-                  <span className={styles.dropdownValue}>1,777 รายการ</span>
+                  <span className={styles.dropdownValue}>1,777 ออร์เดอร์</span>
                 </div>
               </div>
             </div>
@@ -56,16 +56,14 @@ export default function Home() {
               <ImageWithFallback
                 src="/images/shirt_243_black.jpg"
                 alt="เสื้อสีดำลายมุชอกุ 243 1"
-                width={300}
-                height={200}
+                width={450}
+                height={600}
                 className={styles.shirtImage}
               />
             </div>
             
             <div className={styles.textSection}>
-              <div className={styles.officialBadge}>
-                <span>โครงการทางการ</span>
-              </div>
+
               <h1 className={styles.mainTitle}>เสื้อเฉลิมฉลองเมืองศรีสะเกษ 243 ปี</h1>
               <div className={styles.subtitle}>
                 <p>โครงการ "สู่ขวัญบ้าน บายศรีเมือง รุ่งเรือง 243 ปี"</p>
@@ -73,31 +71,33 @@ export default function Home() {
 
               <div className={styles.actionButtons}>
                 <button className={styles.primaryBtn}>
-                  เข้าสู่ระบบเพื่อสั่งซื้อ
-                </button>
-                <button className={styles.secondaryBtn}>
-                  ดูรายละเอียดเพิ่มเติม
+                  <span>เข้าสู่ระบบเพื่อสั่งซื้อ</span>
                 </button>
               </div>
 
-              <div className={styles.officialInfo}>
-                <div className={styles.infoCard}>
-                  <h3>วัตถุประสงค์โครงการ</h3>
-                  <p>
-                    หอการค้าจังหวัดศรีสะเกษร่วมกับบริษัทประชารัฐรักสามัคคีศรีสะเกษ (วิสาหกิจเพื่อสังคม) จำกัด 
-                    จัดจำหน่ายเสื้อเฉลิมฉลองเมืองศรีสะเกษครบรอบ 243 ปี
-                  </p>
+              <div className={styles.projectInfo}>
+                <div className={styles.simpleCard}>
+                  <div className={styles.cardIcon}>🎯</div>
+                  <div>
+                    <h3>วัตถุประสงค์</h3>
+                    <p>หอการค้าจังหวัดศรีสะเกษร่วมกับบริษัทประชารัฐรักสามัคคีศรีสะเกษ (วิสาหกิจเพื่อสังคม) จำกัด จัดจำหน่ายเสื้อสู่ขวัญบ้าน บายศรีเมือง รุ่งเรือง 243 ปี</p>
+                  </div>
                 </div>
-                <div className={styles.infoCard}>
-                  <h3>การใช้ประโยชน์</h3>
-                  <p>
-                    รายได้จากการจำหน่ายเสื้อหลังหักค่าใช้จ่าย จะนำมาใช้ในการจัดงานเฉลิมฉลอง 
-                    "สู่ขวัญบ้าน บายศรีเมือง รุ่งเรือง 243 ปี"
-                  </p>
+                
+                <div className={styles.simpleCard}>
+                  <div className={styles.cardIcon}>💰</div>
+                  <div>
+                    <h3>การใช้ประโยชน์</h3>
+                    <p>โดยรายได้จากการขายเสื้อหลังหักค่าใช้จ่าย จะนำมาเป็นเงินจัดงาน สู่ขวัญบ้าน บายศรีเมือง รุ่งเรือง 243 ปี</p>
+                  </div>
                 </div>
-                <div className={styles.shippingInfo}>
-                  <h4>ค่าจัดส่ง</h4>
-                  <p>ตัวแรก 50 บาท | ตัวถัดไปเพิ่มตัวละ 10 บาท</p>
+                
+                <div className={styles.simpleCard}>
+                  <div className={styles.cardIcon}>🚚</div>
+                  <div>
+                    <h3>ค่าจัดส่ง</h3>
+                    <p>ค่าจัดส่ง ตัวแรก 50 บาท ตัวถัดไปเพิ่มตัวละ 10 บาท</p>
+                  </div>
                 </div>
               </div>
 
