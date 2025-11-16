@@ -51,14 +51,6 @@
   margin-bottom: 1rem;
 }
 
-.logoBackground {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%);
-  border-radius: 1rem;
-  transform: rotate(6deg);
-}
-
 .logoSvg {
   position: absolute;
   inset: 0;
@@ -170,8 +162,6 @@
 
 .input:focus {
   border-color: transparent;
-  ring: 2px;
-  ring-color: #464646;
   box-shadow: 0 0 0 2px rgba(161, 161, 161, 0.5);
 }
 
