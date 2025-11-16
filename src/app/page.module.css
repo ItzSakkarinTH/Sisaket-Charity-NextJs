@@ -544,7 +544,7 @@
   color: #333;
   margin: 1.5rem 0 1rem 0;
   padding: 0.75rem;
-  background: #1e3a8a;
+  background: #1d1d1d;
   color: white;
   border-radius: 6px;
   text-align: center;
@@ -559,7 +559,7 @@
 
 .sizeBtn {
   padding: 0.75rem 1rem;
-  background: #1e3a8a;
+  background: #363636;
   color: white;
   border: none;
   border-radius: 6px;
@@ -570,7 +570,7 @@
 }
 
 .sizeBtn:hover {
-  background: #1e40af;
+  background: #0d0d0e;
   transform: translateY(-2px);
 }
 
