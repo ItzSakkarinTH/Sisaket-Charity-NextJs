@@ -12,6 +12,7 @@ export default function Home() {
         <div className={styles.headerContent}>
           <div className={styles.logoSection}>
             <div className={styles.logoContainer}>
+              <Link href="/">
               <ImageLogo
                 src="/images/site-logo.png"
                 alt="หอการค้าจังหวัดศรีสะเกษ"
@@ -19,6 +20,7 @@ export default function Home() {
                 height={40.5}
                 className={styles.logoImage}
               />
+              </Link>
               <div className={styles.logoText}>
                 <h2>หอการค้าจังหวัดศรีสะเกษ</h2>
                 <p>ร่วมกับบริษัทประชารัฐรักสามัคคีศรีสะเกษ</p>
@@ -70,9 +72,11 @@ export default function Home() {
               </div>
 
               <div className={styles.actionButtons}>
+                <Link href="/login">
                 <button className={styles.primaryBtn}>
                   <span>เข้าสู่ระบบเพื่อสั่งซื้อ</span>
                 </button>
+                </Link>
               </div>
 
               <div className={styles.projectInfo}>
