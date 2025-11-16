@@ -52,6 +52,7 @@ export default function RegisterPage() {
         <div className={styles.logoSection}>
           <div className={styles.logoContainer}>
             <div className={styles.logoIcon}>
+              <Link href="/">
               <ImageLogo
                 src="/images/site-logo.png"
                 alt="หอการค้าจังหวัดศรีสะเกษ"
@@ -59,6 +60,7 @@ export default function RegisterPage() {
                 height={40.5}
                 className={styles.logoImage}
               />
+              </Link>
             </div>
           </div>
           <h2 className={styles.title}>สร้างบัญชีใหม่</h2>
