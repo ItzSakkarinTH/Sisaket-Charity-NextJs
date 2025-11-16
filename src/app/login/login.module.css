@@ -1,0 +1,318 @@
+/* login.module.css - Login Page */
+
+.loginBackground {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #faf5ff 0%, #eff6ff 50%, #fce7f3 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative Background Dots */
+.container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(circle, rgba(168, 85, 247, 0.4) 1px, transparent 1px),
+    radial-gradient(circle, rgba(168, 85, 247, 0.3) 1px, transparent 1px),
+    radial-gradient(circle, rgba(168, 85, 247, 0.2) 1px, transparent 1px);
+  background-size: 50px 50px, 80px 80px, 120px 120px;
+  background-position: 0 0, 40px 40px, 80px 80px;
+}
+
+.card {
+  max-width: 28rem;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  padding: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+/* Logo Section */
+.logoSection {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.logoContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.logoBackground {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%);
+  border-radius: 1rem;
+  transform: rotate(6deg);
+}
+
+.logoSvg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.logoTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.logoBadge {
+  font-size: 0.75rem;
+  background: linear-gradient(90deg, #2563eb 0%, #9333ea 100%);
+  color: white;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  display: inline-block;
+}
+
+.logoSubtitle {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-top: 0.125rem;
+}
+
+.logoLocation {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.link {
+  color: #9333ea;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.link:hover {
+  color: #7e22ce;
+}
+
+/* Error Message */
+.error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  color: #9ca3af;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px;
+}
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #252525;
+  margin-bottom: 0.5rem;
+}
+
+.input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  color: #374151;
+  background-color: white;
+  border: 1px solid #acacac;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.input:focus {
+  border-color: transparent;
+  ring: 2px;
+  ring-color: #464646;
+  box-shadow: 0 0 0 2px rgba(161, 161, 161, 0.5);
+}
+
+.input::placeholder {
+  color: #9ca3af;
+}
+
+.inputWrapper {
+  position: relative;
+
+}
+
+.inputWithIcon {
+  padding-right: 3rem;
+}
+
+.iconButton {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.iconButton:hover {
+  color: #4b5563;
+}
+
+.passwordHint {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+/* Buttons */
+.button {
+  width: 100%;
+  padding-top: 10.875rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+}
+
+.buttonPrimary {
+  background: linear-gradient(90deg, #242424 0%, #000000 100%);
+  color: white;
+  box-shadow: 0 10px 15px -3px rgba(39, 39, 39, 0.3);
+}
+
+.buttonPrimary:hover:not(:disabled) {
+  background: linear-gradient(90deg, #000000 0%, #474747 100%);
+}
+
+.buttonPrimary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.buttonSecondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  color: #374151;
+  border: 2px solid #e5e7eb;
+}
+
+.buttonSecondary:hover {
+  background-color: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.googleIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.75rem;
+}
+
+/* Divider */
+.divider {
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.dividerLine {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+}
+
+.dividerLineInner {
+  width: 100%;
+  border-top: 1px solid #e5e7eb;
+}
+
+.dividerText {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  font-size: 0.75rem;
+}
+
+.dividerTextInner {
+  padding: 0 0.75rem;
+  background: white;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+/* Footer Text */
+.footerText {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .card {
+    padding: 1.5rem;
+  }
+
+  .title {
+    font-size: 1.25rem;
+  }
+
+  .logoTitle {
+    font-size: 1.125rem;
+  }
+}
