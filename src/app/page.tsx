@@ -31,8 +31,7 @@ export default function Home() {
           <div className={styles.headerRight}>
             <div className={styles.statsDropdown}>
               <div className={styles.mainStat}>
-                <span className={styles.statLabel}>เสื้อที่ขายได้</span>
-                <span className={styles.statValue}>29,033 ตัว</span>
+                <span className={styles.statValue}>ขายได้ 29,033 ตัว</span>
                 <span className={styles.dropdownArrow}>▼</span>
               </div>
               <div className={styles.dropdownContent}>
