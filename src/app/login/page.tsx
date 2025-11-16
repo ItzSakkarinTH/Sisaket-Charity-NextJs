@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
+import Link from 'next/link';
 import styles from './login.module.css';
 import ImageLogo from "../../components/ui/ImageLogo";
 
@@ -37,6 +38,7 @@ export default function LoginPage() {
           <div className={styles.logoSection}>
             <div className={styles.logoContainer}>
               <div className={styles.logoIcon}>
+                <Link href="/">
                 <ImageLogo
                   src="/images/site-logo.png"
                   alt="หอการค้าจังหวัดศรีสะเกษ"
@@ -44,11 +46,17 @@ export default function LoginPage() {
                   height={40.5}
                   className={styles.logoImage}
                 />
+                </Link>
               </div>
             </div>
             <h2 className={styles.title}>กลับมาหน้าแรก</h2>
             <p className={styles.subtitle}>
-              ยังไม่มีบัญชี ? <span className={styles.link}>ลงทะเบียน</span>
+              ยังไม่มีบัญชี ? 
+              <Link href="/register">
+              <span className={styles.link}>
+                ลงทะเบียน
+              </span>
+              </Link>
             </p>
           </div>
 
