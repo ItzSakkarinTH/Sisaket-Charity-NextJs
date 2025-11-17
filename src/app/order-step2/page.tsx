@@ -11,6 +11,8 @@ export default function OrderStep2Page() {
   const searchParams = useSearchParams();
   const [needDelivery, setNeedDelivery] = useState(false);
   const [selectedType, setSelectedType] = useState('');
+  const [showConfirmPopup, setShowConfirmPopup] = useState(false);
+  const [orderData, setOrderData] = useState(null);
   const [quantities, setQuantities] = useState({
     SSS: 0, SS: 0, S: 0, M: 0, L: 0, XL: 0,
     '2XL': 0, '3XL': 0, '4XL': 0, '5XL': 0, '6XL': 0, '7XL': 0,
@@ -48,6 +50,29 @@ export default function OrderStep2Page() {
 
   const getTotalPrice = () => {
     return calculatePrice() + getShippingCost();
+  };
+
+  const handleOrderSubmit = () => {
+    const savedFormData = localStorage.getItem('orderFormData');
+    const formData = savedFormData ? JSON.parse(savedFormData) : {};
+    
+    const orderInfo = {
+      ...formData,
+      shirtType: selectedType,
+      quantities: quantities,
+      totalQuantity: getTotalQuantity(),
+      shirtPrice: calculatePrice(),
+      shippingCost: getShippingCost(),
+      totalPrice: getTotalPrice()
+    };
+    
+    setOrderData(orderInfo);
+    setShowConfirmPopup(true);
+  };
+
+  const confirmOrder = () => {
+    alert('สั่งซื้อเสร็จสิ้น!');
+    setShowConfirmPopup(false);
   };
 
   return (
@@ -252,14 +277,18 @@ export default function OrderStep2Page() {
               <div className={styles.buttonGroup}>
                 <button
                   type="button"
-                  className={styles.primaryButton}
+                  onClick={handleOrderSubmit}
+                  className={`${styles.primaryButton} ${!selectedType || getTotalQuantity() === 0 ? styles.buttonDisabled : styles.buttonReady} ${styles.shakeAnimation}`}
                   disabled={!selectedType || getTotalQuantity() === 0}
                 >
-                  🛒 สั่งซื้อเสื้อ ({getTotalQuantity()} ตัว)
+                  <span className={styles.buttonIcon}>🛒</span>
+                  สั่งซื้อเสื้อ ({getTotalQuantity()} ตัว)
+                  <span className={styles.buttonArrow}>✨</span>
                 </button>
                 <Link href="/order">
-                  <button type="button" className={styles.secondaryButton}>
-                    ← กลับไปแก้ข้อมูล
+                  <button type="button" className={`${styles.secondaryButton} ${styles.hoverEffect}`}>
+                    <span className={styles.buttonIcon}>←</span>
+                    กลับไปแก้ข้อมูล
                   </button>
                 </Link>
               </div>
@@ -267,6 +296,56 @@ export default function OrderStep2Page() {
           </div>
         </div>
       </main>
+
+      {/* Confirmation Popup */}
+      {showConfirmPopup && orderData && (
+        <div className={styles.popupOverlay}>
+          <div className={styles.popupContent}>
+            <div className={styles.popupHeader}>
+              <h3>ยืนยันการสั่งซื้อ</h3>
+            </div>
+            
+            <div className={styles.popupBody}>
+              <p><strong>ชื่อ-นามสกุล:</strong> {orderData.firstName} {orderData.lastName}</p>
+              <p><strong>โทรศัพท์:</strong> {orderData.phone}</p>
+              <p><strong>อีเมล:</strong> {orderData.email || '---------------'}</p>
+              <p><strong>ที่อยู่:</strong> {orderData.address || '---------------'}</p>
+              
+              <p><strong>รูปแบบเสื้อ:</strong> {orderData.shirtType === 'normal' ? 'เสื้อสีปกติ' : 'เสื้อไว้ทุกข์'}</p>
+              
+              <p><strong>รายการสั่งซื้อ:</strong></p>
+              <div className={styles.orderList}>
+                {Object.entries(orderData.quantities).map(([size, qty]) => 
+                  qty > 0 && <p key={size}>{size}: {qty} ตัว</p>
+                )}
+              </div>
+              
+              <div className={styles.summarySection}>
+                <p><strong>จำนวนรวม:</strong></p>
+                <p className={styles.summaryValue}>{orderData.totalQuantity} ตัว</p>
+                
+                <p><strong>ราคาเสื้อ:</strong></p>
+                <p className={styles.summaryValue}>฿{orderData.shirtPrice.toLocaleString()}</p>
+                
+                <p><strong>ค่าจัดส่ง:</strong></p>
+                <p className={styles.summaryValue}>฿{orderData.shippingCost.toLocaleString()}</p>
+                
+                <p><strong>ราคารวมทั้งสิ้น:</strong></p>
+                <p className={styles.totalValue}>฿{orderData.totalPrice.toLocaleString()}</p>
+              </div>
+            </div>
+            
+            <div className={styles.popupActions}>
+              <button onClick={confirmOrder} className={styles.confirmBtn}>
+                ยืนยันสั่งซื้อ
+              </button>
+              <button onClick={() => setShowConfirmPopup(false)} className={styles.cancelBtn}>
+                ยกเลิก
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

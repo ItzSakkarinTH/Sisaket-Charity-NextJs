@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './order.module.css';
@@ -16,6 +16,19 @@ export default function OrderPage() {
     note: '',
     needDelivery: false
   });
+
+  useEffect(() => {
+    const savedData = localStorage.getItem('orderFormData');
+    if (savedData) {
+      setFormData(JSON.parse(savedData));
+    }
+  }, []);
+
+  const updateFormData = (newData) => {
+    const updatedData = { ...formData, ...newData };
+    setFormData(updatedData);
+    localStorage.setItem('orderFormData', JSON.stringify(updatedData));
+  };
 
   const isFormValid = () => {
     return formData.firstName.trim() !== '' && 
@@ -141,79 +154,79 @@ export default function OrderPage() {
           <form>
             {/* Name Fields */}
             <div className={styles.formGrid}>
-              <div className={styles.formGroup}>
-                <label className={styles.label}>ชื่อ <span className={styles.required}>*</span></label>
+              <div className={`${styles.formGroup} ${styles.animatedInput}`}>
+                <label className={styles.label}>👤 ชื่อ <span className={styles.required}>*</span></label>
                 <input
                   type="text"
                   value={formData.firstName}
-                  onChange={(e) => setFormData({...formData, firstName: e.target.value})}
+                  onChange={(e) => updateFormData({firstName: e.target.value})}
                   placeholder="ชื่อจริง"
-                  className={styles.input}
+                  className={`${styles.input} ${formData.firstName ? styles.inputFilled : ''}`}
                 />
               </div>
-              <div className={styles.formGroup}>
-                <label className={styles.label}>นามสกุล <span className={styles.required}>*</span></label>
+              <div className={`${styles.formGroup} ${styles.animatedInput}`}>
+                <label className={styles.label}>👤 นามสกุล <span className={styles.required}>*</span></label>
                 <input
                   type="text"
                   value={formData.lastName}
-                  onChange={(e) => setFormData({...formData, lastName: e.target.value})}
+                  onChange={(e) => updateFormData({lastName: e.target.value})}
                   placeholder="นามสกุล"
-                  className={styles.input}
+                  className={`${styles.input} ${formData.lastName ? styles.inputFilled : ''}`}
                 />
               </div>
             </div>
 
             {/* Phone */}
-            <div className={styles.formGroup}>
-              <label className={styles.label}>เบอร์โทรศัพท์ <span className={styles.required}>*</span></label>
+            <div className={`${styles.formGroup} ${styles.animatedInput}`}>
+              <label className={styles.label}>📱 เบอร์โทรศัพท์ <span className={styles.required}>*</span></label>
               <input
                 type="tel"
                 value={formData.phone}
-                onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                onChange={(e) => updateFormData({phone: e.target.value})}
                 placeholder="08x-xxx-xxxx"
-                className={styles.input}
+                className={`${styles.input} ${formData.phone ? styles.inputFilled : ''}`}
               />
             </div>
 
             {/* Email */}
-            <div className={styles.formGroup}>
-              <label className={styles.label}>อีเมล</label>
+            <div className={`${styles.formGroup} ${styles.animatedInput}`}>
+              <label className={styles.label}>📧 อีเมล</label>
               <input
                 type="email"
                 value={formData.email}
-                onChange={(e) => setFormData({...formData, email: e.target.value})}
+                onChange={(e) => updateFormData({email: e.target.value})}
                 placeholder="example@email.com"
-                className={styles.input}
+                className={`${styles.input} ${formData.email ? styles.inputFilled : ''}`}
               />
             </div>
 
             {/* Address */}
-            <div className={styles.formGroup}>
-              <label className={styles.label}>ที่อยู่สำหรับจัดส่ง <span className={styles.required}>*</span></label>
+            <div className={`${styles.formGroup} ${styles.animatedInput}`}>
+              <label className={styles.label}>🏠 ที่อยู่สำหรับจัดส่ง <span className={styles.required}>*</span></label>
               <textarea
                 value={formData.address}
-                onChange={(e) => setFormData({...formData, address: e.target.value})}
+                onChange={(e) => updateFormData({address: e.target.value})}
                 placeholder="ที่อยู่ หมู่บ้านบ้านดี"
-                className={`${styles.input} ${styles.textarea}`}
+                className={`${styles.input} ${styles.textarea} ${formData.address ? styles.inputFilled : ''}`}
               />
             </div>
 
             {/* Note */}
-            <div className={styles.formGroup}>
-              <label className={styles.label}>หมายเหตุ</label>
+            <div className={`${styles.formGroup} ${styles.animatedInput}`}>
+              <label className={styles.label}>📝 หมายเหตุ</label>
               <input
                 type="text"
                 value={formData.note}
-                onChange={(e) => setFormData({...formData, note: e.target.value})}
+                onChange={(e) => updateFormData({note: e.target.value})}
                 placeholder="หมายเหตุพิเศษเติม (ถ้ามี)"
-                className={styles.input}
+                className={`${styles.input} ${formData.note ? styles.inputFilled : ''}`}
               />
             </div>
 
             {/* Warning Box */}
-            <div className={styles.warningBox}>
+            <div className={`${styles.warningBox} ${styles.pulseAnimation}`}>
               <div className={styles.warningTitle}>
-                <span>⚠️</span>
+                <span className={styles.warningIcon}>🚚</span>
                 การจัดส่งสินค้า
               </div>
             </div>
@@ -225,7 +238,7 @@ export default function OrderPage() {
                   type="checkbox"
                   id="needDelivery"
                   checked={formData.needDelivery}
-                  onChange={(e) => setFormData({...formData, needDelivery: e.target.checked})}
+                  onChange={(e) => updateFormData({needDelivery: e.target.checked})}
                   className={styles.checkbox}
                 />
                 <label htmlFor="needDelivery" className={styles.checkboxLabel}>
@@ -255,22 +268,26 @@ export default function OrderPage() {
                   <button
                     type="button"
                     onClick={handleSubmit}
-                    className={styles.primaryButton}
+                    className={`${styles.primaryButton} ${styles.buttonReady}`}
                   >
+                    <span className={styles.buttonIcon}>✨</span>
                     ถัดไป: เลือกแบบ และขนาดเสื้อ
+                    <span className={styles.buttonArrow}>→</span>
                   </button>
                 </Link>
               ) : (
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  className={styles.primaryButton}
+                  className={`${styles.primaryButton} ${styles.buttonDisabled}`}
                 >
-                  ถัดไป: เลือกแบบ และขนาดเสื้อ
+                  <span className={styles.buttonIcon}>📝</span>
+                  กรุณากรอกข้อมูลให้ครบถ้วน
                 </button>
               )}
               <Link href="/dashboard_user">
-                <button type="button" className={styles.secondaryButton}>
+                <button type="button" className={`${styles.secondaryButton} ${styles.hoverEffect}`}>
+                  <span className={styles.buttonIcon}>🏠</span>
                   กลับสู่หน้าหลัก
                 </button>
               </Link>
