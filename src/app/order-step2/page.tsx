@@ -13,6 +13,7 @@ export default function OrderStep2Page() {
   const [selectedType, setSelectedType] = useState('');
   const [showConfirmPopup, setShowConfirmPopup] = useState(false);
   const [orderData, setOrderData] = useState(null);
+  const [activeTooltip, setActiveTooltip] = useState(null);
   const [quantities, setQuantities] = useState({
     SSS: 0, SS: 0, S: 0, M: 0, L: 0, XL: 0,
     '2XL': 0, '3XL': 0, '4XL': 0, '5XL': 0, '6XL': 0, '7XL': 0,
@@ -302,44 +303,137 @@ export default function OrderStep2Page() {
         <div className={styles.popupOverlay}>
           <div className={styles.popupContent}>
             <div className={styles.popupHeader}>
+              <div className={styles.successIcon}>
+                <div className={styles.checkmark}>✓</div>
+              </div>
               <h3>ยืนยันการสั่งซื้อ</h3>
+              <p className={styles.subtitle}>กรุณาตรวจสอบข้อมูลก่อนยืนยัน</p>
             </div>
             
-            <div className={styles.popupBody}>
-              <p><strong>ชื่อ-นามสกุล:</strong> {orderData.firstName} {orderData.lastName}</p>
-              <p><strong>โทรศัพท์:</strong> {orderData.phone}</p>
-              <p><strong>อีเมล:</strong> {orderData.email || '---------------'}</p>
-              <p><strong>ที่อยู่:</strong> {orderData.address || '---------------'}</p>
-              
-              <p><strong>รูปแบบเสื้อ:</strong> {orderData.shirtType === 'normal' ? 'เสื้อสีปกติ' : 'เสื้อไว้ทุกข์'}</p>
-              
-              <p><strong>รายการสั่งซื้อ:</strong></p>
-              <div className={styles.orderList}>
-                {Object.entries(orderData.quantities).map(([size, qty]) => 
-                  qty > 0 && <p key={size}>{size}: {qty} ตัว</p>
-                )}
+            <div className={styles.popupBody} onClick={(e) => e.stopPropagation()}>
+              <div 
+                className={`${styles.infoCard} ${styles.tooltipContainer}`}
+                onClick={() => setActiveTooltip(activeTooltip === 'customer' ? null : 'customer')}
+              >
+                <div className={styles.cardHeader}>
+                  <span className={styles.cardIcon}>👤</span>
+                  <h4>ข้อมูลลูกค้า</h4>
+                  <span className={styles.hoverHint}>คลิกเพื่อดูรายละเอียด</span>
+                </div>
+                <div className={styles.infoSummary}>
+                  <span className={styles.summaryText}>{orderData.firstName} {orderData.lastName}</span>
+                  <span className={styles.summarySubtext}>{orderData.phone}</span>
+                </div>
+                
+                <div className={`${styles.tooltip} ${activeTooltip === 'customer' ? styles.tooltipActive : ''}`}>
+                  <div className={styles.tooltipContent}>
+                    <div className={styles.tooltipHeader}>
+                      <span className={styles.tooltipIcon}>👤</span>
+                      <h5>ข้อมูลลูกค้า</h5>
+                    </div>
+                    <div className={styles.tooltipBody}>
+                      <div className={styles.tooltipItem}>
+                        <span className={styles.tooltipLabel}>ชื่อ-นามสกุล:</span>
+                        <span className={styles.tooltipValue}>{orderData.firstName} {orderData.lastName}</span>
+                      </div>
+                      <div className={styles.tooltipItem}>
+                        <span className={styles.tooltipLabel}>โทรศัพท์:</span>
+                        <span className={styles.tooltipValue}>{orderData.phone}</span>
+                      </div>
+                      <div className={styles.tooltipItem}>
+                        <span className={styles.tooltipLabel}>อีเมล:</span>
+                        <span className={styles.tooltipValue}>{orderData.email || '---------------'}</span>
+                      </div>
+                      <div className={styles.tooltipItem}>
+                        <span className={styles.tooltipLabel}>ที่อยู่:</span>
+                        <span className={styles.tooltipValue}>{orderData.address || '---------------'}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
               
-              <div className={styles.summarySection}>
-                <p><strong>จำนวนรวม:</strong></p>
-                <p className={styles.summaryValue}>{orderData.totalQuantity} ตัว</p>
+              <div 
+                className={`${styles.infoCard} ${styles.tooltipContainer}`}
+                onClick={() => setActiveTooltip(activeTooltip === 'product' ? null : 'product')}
+              >
+                <div className={styles.cardHeader}>
+                  <span className={styles.cardIcon}>👕</span>
+                  <h4>รายละเอียดสินค้า</h4>
+                  <span className={styles.hoverHint}>คลิกเพื่อดูรายละเอียด</span>
+                </div>
+                <div className={styles.infoSummary}>
+                  <span className={styles.typeTag}>{orderData.shirtType === 'normal' ? 'เสื้อสีปกติ' : 'เสื้อไว้ทุกข์'}</span>
+                  <div className={styles.sizeSummary}>
+                    {Object.entries(orderData.quantities).map(([size, qty]) => 
+                      qty > 0 && <span key={size} className={styles.sizeTagSmall}>{size}: {qty}</span>
+                    )}
+                  </div>
+                </div>
                 
-                <p><strong>ราคาเสื้อ:</strong></p>
-                <p className={styles.summaryValue}>฿{orderData.shirtPrice.toLocaleString()}</p>
-                
-                <p><strong>ค่าจัดส่ง:</strong></p>
-                <p className={styles.summaryValue}>฿{orderData.shippingCost.toLocaleString()}</p>
-                
-                <p><strong>ราคารวมทั้งสิ้น:</strong></p>
-                <p className={styles.totalValue}>฿{orderData.totalPrice.toLocaleString()}</p>
+                <div className={`${styles.tooltip} ${activeTooltip === 'product' ? styles.tooltipActive : ''}`}>
+                  <div className={styles.tooltipContent}>
+                    <div className={styles.tooltipHeader}>
+                      <span className={styles.tooltipIcon}>👕</span>
+                      <h5>รายละเอียดสินค้า</h5>
+                    </div>
+                    <div className={styles.tooltipBody}>
+                      <div className={styles.tooltipItem}>
+                        <span className={styles.tooltipLabel}>รูปแบบเสื้อ:</span>
+                        <span className={styles.tooltipValue}>{orderData.shirtType === 'normal' ? 'เสื้อสีปกติ' : 'เสื้อไว้ทุกข์'}</span>
+                      </div>
+                      <div className={styles.tooltipItem}>
+                        <span className={styles.tooltipLabel}>ขนาดและจำนวน:</span>
+                        <div className={styles.tooltipSizes}>
+                          {Object.entries(orderData.quantities).map(([size, qty]) => 
+                            qty > 0 && (
+                              <div key={size} className={styles.tooltipSizeItem}>
+                                <span className={styles.tooltipSizeName}>{size}</span>
+                                <span className={styles.tooltipSizeQty}>{qty} ตัว</span>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className={styles.priceCard}>
+                <div className={styles.cardHeader}>
+                  <span className={styles.cardIcon}>💰</span>
+                  <h4>สรุปราคา</h4>
+                </div>
+                <div className={styles.priceBreakdown}>
+                  <div className={styles.priceRow}>
+                    <span>จำนวนรวม</span>
+                    <span>{orderData.totalQuantity} ตัว</span>
+                  </div>
+                  <div className={styles.priceRow}>
+                    <span>ราคาเสื้อ</span>
+                    <span>฿{orderData.shirtPrice.toLocaleString()}</span>
+                  </div>
+                  <div className={styles.priceRow}>
+                    <span>ค่าจัดส่ง</span>
+                    <span>฿{orderData.shippingCost.toLocaleString()}</span>
+                  </div>
+                  <div className={styles.totalRow}>
+                    <span>ราคารวมทั้งสิ้น</span>
+                    <span className={styles.totalAmount}>฿{orderData.totalPrice.toLocaleString()}</span>
+                  </div>
+                </div>
               </div>
             </div>
             
             <div className={styles.popupActions}>
               <button onClick={confirmOrder} className={styles.confirmBtn}>
+                <span className={styles.btnIcon}>✨</span>
                 ยืนยันสั่งซื้อ
+                <span className={styles.btnArrow}>→</span>
               </button>
               <button onClick={() => setShowConfirmPopup(false)} className={styles.cancelBtn}>
+                <span className={styles.btnIcon}>×</span>
                 ยกเลิก
               </button>
             </div>
