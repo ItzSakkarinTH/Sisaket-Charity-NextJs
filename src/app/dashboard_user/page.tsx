@@ -41,10 +41,10 @@ export default function UserDashboard() {
                   <span className={styles.dropdownValue}></span>
                 </div>
                 <div className={styles.dropdownItem}>
-                  <span className={styles.dropdownLabel}>
+                  <Link href="/order" className={styles.dropdownLabel}>
                     <Image src="/icons/tshirt.png" alt="" width={16} height={16} style={{marginRight: '8px'}} />
                     สั่งซื้อเสื้อ
-                  </span>
+                  </Link>
                   <span className={styles.dropdownValue}></span>
                 </div>
                 <div className={styles.dropdownItem}>
@@ -86,9 +86,11 @@ export default function UserDashboard() {
               </div>
 
               <div className={styles.actionButtons}>
-                <button className={styles.primaryBtn}>
-                  <span>สั่งซื้อเสื้อ</span>
-                </button>
+                <Link href="/order">
+                  <button className={styles.primaryBtn}>
+                    <span>สั่งซื้อเสื้อ</span>
+                  </button>
+                </Link>
               </div>
 
               <div className={styles.projectInfo}>
