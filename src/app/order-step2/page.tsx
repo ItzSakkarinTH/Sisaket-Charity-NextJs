@@ -12,8 +12,11 @@ export default function OrderStep2Page() {
   const [needDelivery, setNeedDelivery] = useState(false);
   const [selectedType, setSelectedType] = useState('');
   const [showConfirmPopup, setShowConfirmPopup] = useState(false);
+  const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [orderData, setOrderData] = useState(null);
   const [activeTooltip, setActiveTooltip] = useState(null);
+  const [orderNumber, setOrderNumber] = useState('');
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const [quantities, setQuantities] = useState({
     SSS: 0, SS: 0, S: 0, M: 0, L: 0, XL: 0,
     '2XL': 0, '3XL': 0, '4XL': 0, '5XL': 0, '6XL': 0, '7XL': 0,
@@ -72,8 +75,33 @@ export default function OrderStep2Page() {
   };
 
   const confirmOrder = () => {
-    alert('สั่งซื้อเสร็จสิ้น!');
+    const orderNum = '#' + Math.floor(Math.random() * 9000 + 1000);
+    setOrderNumber(orderNum);
+    
+    // Save order to localStorage
+    const newOrder = {
+      id: orderNum,
+      date: new Date().toLocaleDateString('th-TH'),
+      time: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.',
+      shirtType: orderData?.shirtType || '',
+      items: orderData?.quantities ? Object.entries(orderData.quantities)
+        .filter(([_, qty]) => qty > 0)
+        .map(([size, qty]) => `${size}: ${qty} ตัว`)
+        .join(', ') : '',
+      quantity: `${orderData?.totalQuantity || 0} ตัว`,
+      price: `฿${orderData?.shirtPrice?.toLocaleString() || '0'}`,
+      shipping: `฿${orderData?.shippingCost?.toLocaleString() || '0'}`,
+      total: `฿${orderData?.totalPrice?.toLocaleString() || '0'}`,
+      status: 'รอการชำระเงิน',
+      needDelivery: needDelivery
+    };
+    
+    const existingOrders = JSON.parse(localStorage.getItem('orderHistory') || '[]');
+    existingOrders.unshift(newOrder);
+    localStorage.setItem('orderHistory', JSON.stringify(existingOrders));
+    
     setShowConfirmPopup(false);
+    setShowSuccessPopup(true);
   };
 
   return (
@@ -99,12 +127,15 @@ export default function OrderStep2Page() {
           
           <div className={styles.headerRight}>
             <div className={styles.statsDropdown}>
-              <div className={styles.mainStat}>
+              <div 
+                className={styles.mainStat}
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+              >
                 <span className={styles.statLabel}></span>
                 <span className={styles.statValue}>นายสมชาย ใจดี</span>
                 <span className={styles.dropdownArrow}>▼</span>
               </div>
-              <div className={styles.dropdownContent}>
+              <div className={`${styles.dropdownContent} ${dropdownOpen ? styles.dropdownActive : ''}`}>
                 <div className={styles.dropdownItem}>
                   <Link href="/dashboard_user" className={styles.dropdownLabel}>
                     หน้าแรก
@@ -119,10 +150,10 @@ export default function OrderStep2Page() {
                   <span className={styles.dropdownValue}></span>
                 </div>
                 <div className={styles.dropdownItem}>
-                  <span className={styles.dropdownLabel}>
+                  <Link href="/order-history" className={styles.dropdownLabel}>
                     <Image src="/icons/delivery-truck.png" alt="" width={16} height={16} style={{marginRight: '8px'}} />
                     ประวัติสั่งซื้อเสื้อ
-                  </span>
+                  </Link>
                   <span className={styles.dropdownValue}></span>
                 </div>
                 <div className={styles.dropdownItem}>
@@ -321,8 +352,8 @@ export default function OrderStep2Page() {
                   <span className={styles.hoverHint}>คลิกเพื่อดูรายละเอียด</span>
                 </div>
                 <div className={styles.infoSummary}>
-                  <span className={styles.summaryText}>{orderData.firstName} {orderData.lastName}</span>
-                  <span className={styles.summarySubtext}>{orderData.phone}</span>
+                  <span className={styles.summaryText}>{orderData?.firstName || ''} {orderData?.lastName || ''}</span>
+                  <span className={styles.summarySubtext}>{orderData?.phone || ''}</span>
                 </div>
                 
                 <div className={`${styles.tooltip} ${activeTooltip === 'customer' ? styles.tooltipActive : ''}`}>
@@ -363,9 +394,9 @@ export default function OrderStep2Page() {
                   <span className={styles.hoverHint}>คลิกเพื่อดูรายละเอียด</span>
                 </div>
                 <div className={styles.infoSummary}>
-                  <span className={styles.typeTag}>{orderData.shirtType === 'normal' ? 'เสื้อสีปกติ' : 'เสื้อไว้ทุกข์'}</span>
+                  <span className={styles.typeTag}>{orderData?.shirtType === 'normal' ? 'เสื้อสีปกติ' : 'เสื้อไว้ทุกข์'}</span>
                   <div className={styles.sizeSummary}>
-                    {Object.entries(orderData.quantities).map(([size, qty]) => 
+                    {orderData?.quantities && Object.entries(orderData.quantities).map(([size, qty]) => 
                       qty > 0 && <span key={size} className={styles.sizeTagSmall}>{size}: {qty}</span>
                     )}
                   </div>
@@ -436,6 +467,51 @@ export default function OrderStep2Page() {
                 <span className={styles.btnIcon}>×</span>
                 ยกเลิก
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Success Popup */}
+      {showSuccessPopup && orderData && (
+        <div className={styles.popupOverlay}>
+          <div className={styles.successPopupContent}>
+            <div className={styles.successHeader}>
+              <div className={styles.successCheckIcon}>
+                <div className={styles.checkmarkSuccess}>✓</div>
+              </div>
+              <h3>สั่งซื้อสำเร็จ!</h3>
+            </div>
+            
+            <div className={styles.successBody}>
+              <div className={styles.orderInfo}>
+                <p><strong>หมายเลขคำสั่งซื้อ:</strong> {orderNumber}</p>
+                <p><strong>จำนวนรวม:</strong> {orderData.totalQuantity} ตัว</p>
+                <p><strong>ราคาเสื้อ:</strong> ฿{orderData.shirtPrice.toLocaleString()} บาท</p>
+                <p><strong>ค่าจัดส่ง:</strong> ฿{orderData.shippingCost.toLocaleString()} บาท</p>
+                <div className={styles.totalLine}>
+                  <p><strong>ราคารวมทั้งสิ้น:</strong> <span className={styles.totalPriceSuccess}>฿{orderData.totalPrice.toLocaleString()} บาท</span></p>
+                </div>
+              </div>
+              
+              <div className={styles.successMessage}>
+                <p>เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยันการสั่งซื้อและแจ้งวิธีการชำระเงินใน 24 ชั่วโมง</p>
+              </div>
+            </div>
+            
+            <div className={styles.successActions}>
+              <Link href="/order-history">
+                <button 
+                  onClick={() => {
+                    setShowSuccessPopup(false);
+                    setActiveTooltip(null);
+                  }}
+                  className={styles.successBtn}
+                >
+                  <span className={styles.btnIcon}>🎉</span>
+                  ดูประวัติการสั่งซื้อ
+                </button>
+              </Link>
             </div>
           </div>
         </div>

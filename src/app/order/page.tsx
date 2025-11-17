@@ -16,6 +16,7 @@ export default function OrderPage() {
     note: '',
     needDelivery: false
   });
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   useEffect(() => {
     const savedData = localStorage.getItem('orderFormData');
@@ -68,12 +69,15 @@ export default function OrderPage() {
           
           <div className={styles.headerRight}>
             <div className={styles.statsDropdown}>
-              <div className={styles.mainStat}>
+              <div 
+                className={styles.mainStat}
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+              >
                 <span className={styles.statLabel}></span>
                 <span className={styles.statValue}>นายสมชาย ใจดี</span>
                 <span className={styles.dropdownArrow}>▼</span>
               </div>
-              <div className={styles.dropdownContent}>
+              <div className={`${styles.dropdownContent} ${dropdownOpen ? styles.dropdownActive : ''}`}>
                 <div className={styles.dropdownItem}>
                   <Link href="/" className={styles.dropdownLabel}>
                     หน้าแรก
