@@ -2,7 +2,7 @@
 
 .loginBackground {
   min-height: 100vh;
-  background: linear-gradient(135deg, #faf5ff 0%, #eff6ff 50%, #fce7f3 100%);
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18,9 +18,9 @@
   inset: 0;
   pointer-events: none;
   background-image: 
-    radial-gradient(circle, rgba(168, 85, 247, 0.4) 1px, transparent 1px),
-    radial-gradient(circle, rgba(168, 85, 247, 0.3) 1px, transparent 1px),
-    radial-gradient(circle, rgba(168, 85, 247, 0.2) 1px, transparent 1px);
+    radial-gradient(circle, rgba(30, 58, 138, 0.3) 1px, transparent 1px),
+    radial-gradient(circle, rgba(30, 58, 138, 0.2) 1px, transparent 1px),
+    radial-gradient(circle, rgba(30, 58, 138, 0.1) 1px, transparent 1px);
   background-size: 50px 50px, 80px 80px, 120px 120px;
   background-position: 0 0, 40px 40px, 80px 80px;
 }
@@ -74,7 +74,7 @@
 
 .logoBadge {
   font-size: 0.75rem;
-  background: linear-gradient(90deg, #2563eb 0%, #9333ea 100%);
+  background: linear-gradient(90deg, #1e3a8a 0%, #1e40af 100%);
   color: white;
   padding: 0.125rem 0.5rem;
   border-radius: 0.25rem;
@@ -105,14 +105,14 @@
 }
 
 .link {
-  color: #9333ea;
+  color: #1e3a8a;
   font-weight: 500;
   cursor: pointer;
   transition: color 0.2s;
 }
 
 .link:hover {
-  color: #7e22ce;
+  color: #1e40af;
 }
 
 /* Error Message */
@@ -162,7 +162,7 @@
 
 .input:focus {
   border-color: transparent;
-  box-shadow: 0 0 0 2px rgba(161, 161, 161, 0.5);
+  box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.3);
 }
 
 .input::placeholder {
@@ -218,13 +218,13 @@
 }
 
 .buttonPrimary {
-  background: linear-gradient(90deg, #242424 0%, #000000 100%);
+  background: linear-gradient(90deg, #1e3a8a 0%, #1e40af 100%);
   color: white;
-  box-shadow: 0 10px 15px -3px rgba(39, 39, 39, 0.3);
+  box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.3);
 }
 
 .buttonPrimary:hover:not(:disabled) {
-  background: linear-gradient(90deg, #000000 0%, #474747 100%);
+  background: linear-gradient(90deg, #1e40af 0%, #2563eb 100%);
 }
 
 .buttonPrimary:disabled {

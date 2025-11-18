@@ -49,7 +49,9 @@ export default function LoginPage() {
                 </Link>
               </div>
             </div>
-            <h2 className={styles.title}>กลับมาหน้าแรก</h2>
+            <Link href="/">
+              <h2 className={styles.title}>กลับไปหน้าแรก</h2>
+            </Link>
             <p className={styles.subtitle}>
               ยังไม่มีบัญชี ? 
               <Link href="/register">
