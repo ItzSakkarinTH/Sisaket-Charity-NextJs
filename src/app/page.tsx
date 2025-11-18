@@ -8,36 +8,64 @@ import ImageWithFallback from "../components/ui/ImageWithFallback";
 import ImageLogo from "../components/ui/ImageLogo";
 import styles from './page.module.css';
 
+interface Stats {
+  totalShirts: number;
+  totalOrders: number;
+  totalRevenue: number;
+}
+
 export default function HomePage() {
   const router = useRouter();
-  const [stats, setStats] = useState({
+  const [stats, setStats] = useState<Stats>({
     totalShirts: 0,
     totalOrders: 0,
+    totalRevenue: 0,
   });
 
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (token) router.push('/dashboard');
+
+    // ดึงสถิติ
+    fetchStats();
   }, [router]);
+
+  const fetchStats = async () => {
+    try {
+      const response = await fetch('/api/public/stats'); 
+      if (!response.ok) throw new Error('ไม่สามารถดึงข้อมูลได้');
+
+      const data = await response.json();
+
+      if (data.success) {
+        setStats({
+          totalShirts: data.stats.totalShirts,
+          totalOrders: data.stats.totalOrders,
+          totalRevenue: data.stats.totalRevenue,
+        });
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   return (
     <div className={styles.container}>
-
       {/* Header */}
       <header className={styles.header}>
         <div className={styles.headerContent}>
+          {/* โลโก้ */}
           <div className={styles.logoSection}>
             <div className={styles.logoContainer}>
               <Link href="/">
-              <ImageLogo
-                src="/images/site-logo.png"
-                alt="หอการค้าจังหวัดศรีสะเกษ"
-                width={128}
-                height={40.5}
-                className={styles.logoImage}
-              />
+                <ImageLogo
+                  src="/images/site-logo.png"
+                  alt="หอการค้าจังหวัดศรีสะเกษ"
+                  width={128}
+                  height={40.5}
+                  className={styles.logoImage}
+                />
               </Link>
-
               <div className={styles.logoText}>
                 <h2>หอการค้าจังหวัดศรีสะเกษ</h2>
                 <p>ร่วมกับบริษัทประชารัฐรักสามัคคีศรีสะเกษ</p>
@@ -57,6 +85,10 @@ export default function HomePage() {
                 <div className={styles.dropdownItem}>
                   <span className={styles.dropdownLabel}>คำสั่งซื้อทั้งหมด</span>
                   <span className={styles.dropdownValue}>{stats.totalOrders} ออร์เดอร์</span>
+                </div>
+                <div className={styles.dropdownItem}>
+                  <span className={styles.dropdownLabel}>รายได้รวม</span>
+                  <span className={styles.dropdownValue}>฿{stats.totalRevenue.toLocaleString()}</span>
                 </div>
               </div>
             </div>

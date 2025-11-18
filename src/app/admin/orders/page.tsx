@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-
+import Navbar from '@/components/Navbar';
 
 const ORDER_STATUS: { [key: string]: { label: string; color: string; bg: string } } = {
   pending: { label: 'รอดำเนินการ', color: '#d69e2e', bg: '#fef5e7' },
@@ -150,114 +150,191 @@ export default function AdminOrdersPage() {
   }
 
   return (
-    <div style={styles.container}>
-      <div style={styles.header}>
-        <h1 style={styles.title}>จัดการคำสั่งซื้อ (Admin) 👨‍💼</h1>
-        <p style={styles.subtitle}>จัดการและติดตามสถานะคำสั่งซื้อทั้งหมด</p>
-      </div>
-
-      {stats && (
-        <div style={styles.statsGrid}>
-          <div style={styles.statCard}>
-            <div style={styles.statNumber}>{stats.total}</div>
-            <div style={styles.statLabel}>คำสั่งซื้อทั้งหมด</div>
-          </div>
-          <div style={styles.statCard}>
-            <div style={styles.statNumber}>{stats.totalShirts}</div>
-            <div style={styles.statLabel}>เสื้อที่ขายได้</div>
-          </div>
-          <div style={styles.statCard}>
-            <div style={styles.statNumber}>
-              ฿{stats.totalRevenue.toLocaleString()}
-            </div>
-            <div style={styles.statLabel}>รายได้รวม</div>
-          </div>
-          <div style={styles.statCard}>
-            <div style={styles.statNumber}>{stats.pending}</div>
-            <div style={styles.statLabel}>รอดำเนินการ</div>
-          </div>
+    <div>
+    <Navbar />
+      <div style={styles.container}>
+        <div style={styles.header}>
+          <h1 style={styles.title}>จัดการคำสั่งซื้อ (Admin) 👨‍💼</h1>
+          <p style={styles.subtitle}>จัดการและติดตามสถานะคำสั่งซื้อทั้งหมด</p>
         </div>
-      )}
 
-      <div style={styles.filterSection}>
-        <label style={styles.filterLabel}>กรองตามสถานะ:</label>
-        <select
-          value={filterStatus}
-          onChange={(e) => setFilterStatus(e.target.value)}
-          style={styles.filterSelect}
-        >
-          <option value="all">ทั้งหมด ({orders.length})</option>
-          {Object.keys(ORDER_STATUS).map((key) => (
-            <option key={key} value={key}>
-              {ORDER_STATUS[key].label} (
-              {orders.filter((o) => o.status === key).length})
-            </option>
-          ))}
-        </select>
-      </div>
+        {stats && (
+          <div style={styles.statsGrid}>
+            <div style={styles.statCard}>
+              <div style={styles.statNumber}>{stats.total}</div>
+              <div style={styles.statLabel}>คำสั่งซื้อทั้งหมด</div>
+            </div>
+            <div style={styles.statCard}>
+              <div style={styles.statNumber}>{stats.totalShirts}</div>
+              <div style={styles.statLabel}>เสื้อที่ขายได้</div>
+            </div>
+            <div style={styles.statCard}>
+              <div style={styles.statNumber}>
+                ฿{stats.totalRevenue.toLocaleString()}
+              </div>
+              <div style={styles.statLabel}>รายได้รวม</div>
+            </div>
+            <div style={styles.statCard}>
+              <div style={styles.statNumber}>{stats.pending}</div>
+              <div style={styles.statLabel}>รอดำเนินการ</div>
+            </div>
+          </div>
+        )}
 
-      <div style={styles.tableContainer}>
-        <table style={styles.table}>
-          <thead>
-            <tr>
-              <th style={styles.th}>เลขที่</th>
-              <th style={styles.th}>ลูกค้า</th>
-              <th style={styles.th}>จำนวน</th>
-              <th style={styles.th}>ยอดรวม</th>
-              <th style={styles.th}>สถานะ</th>
-              <th style={styles.th}>วันที่</th>
-              <th style={styles.th}>จัดการ</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredOrders.map((order) => (
-              <tr key={order._id} style={styles.tr}>
-                <td style={styles.td}>#{order._id.slice(-8)}</td>
-                <td style={styles.td}>
-                  <div style={styles.customerInfo}>
-                    <div style={styles.customerName}>{order.customerName}</div>
-                    <div style={styles.customerEmail}>{order.customerEmail}</div>
-                  </div>
-                </td>
-                <td style={styles.td}>
-                  {order.items.reduce((sum, item) => sum + item.quantity, 0)} ตัว
-                </td>
-                <td style={styles.td}>
-                  <strong>฿{order.grandTotal.toLocaleString()}</strong>
-                </td>
-                <td style={styles.td}>
-                  <span
-                    style={{
-                      ...styles.statusBadge,
-                      color: ORDER_STATUS[order.status]?.color,
-                      background: ORDER_STATUS[order.status]?.bg,
-                    }}
-                  >
-                    {ORDER_STATUS[order.status]?.label}
-                  </span>
-                </td>
-                <td style={styles.td}>{formatDate(order.createdAt)}</td>
-                <td style={styles.td}>
-                  {/* ปุ่มดูรายละเอียด */}
-                  <button
-                    onClick={() => setSelectedOrder(order)}
-                    style={styles.viewButton}
-                  >
-                    ดูรายละเอียด
-                  </button>
+        <div style={styles.filterSection}>
+          <label style={styles.filterLabel}>กรองตามสถานะ:</label>
+          <select
+            value={filterStatus}
+            onChange={(e) => setFilterStatus(e.target.value)}
+            style={styles.filterSelect}
+          >
+            <option value="all">ทั้งหมด ({orders.length})</option>
+            {Object.keys(ORDER_STATUS).map((key) => (
+              <option key={key} value={key}>
+                {ORDER_STATUS[key].label} (
+                {orders.filter((o) => o.status === key).length})
+              </option>
+            ))}
+          </select>
+        </div>
 
-                  {/* ปุ่มเปลี่ยนสถานะ → เปิด dropdown */}
-                  {editingStatusId === order._id ? (
-                    <select
-                      value={order.status}
-                      onChange={(e) => {
-                        updateOrderStatus(order._id, e.target.value);
-                        setEditingStatusId(null);
-                      }}
+        <div style={styles.tableContainer}>
+          <table style={styles.table}>
+            <thead>
+              <tr>
+                <th style={styles.th}>เลขที่</th>
+                <th style={styles.th}>ลูกค้า</th>
+                <th style={styles.th}>จำนวน</th>
+                <th style={styles.th}>ยอดรวม</th>
+                <th style={styles.th}>สถานะ</th>
+                <th style={styles.th}>วันที่</th>
+                <th style={styles.th}>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredOrders.map((order) => (
+                <tr key={order._id} style={styles.tr}>
+                  <td style={styles.td}>#{order._id.slice(-8)}</td>
+                  <td style={styles.td}>
+                    <div style={styles.customerInfo}>
+                      <div style={styles.customerName}>{order.customerName}</div>
+                      <div style={styles.customerEmail}>{order.customerEmail}</div>
+                    </div>
+                  </td>
+                  <td style={styles.td}>
+                    {order.items.reduce((sum, item) => sum + item.quantity, 0)} ตัว
+                  </td>
+                  <td style={styles.td}>
+                    <strong>฿{order.grandTotal.toLocaleString()}</strong>
+                  </td>
+                  <td style={styles.td}>
+                    <span
                       style={{
-                        ...styles.statusSelect,
+                        ...styles.statusBadge,
+                        color: ORDER_STATUS[order.status]?.color,
+                        background: ORDER_STATUS[order.status]?.bg,
+                      }}
+                    >
+                      {ORDER_STATUS[order.status]?.label}
+                    </span>
+                  </td>
+                  <td style={styles.td}>{formatDate(order.createdAt)}</td>
+                  <td style={styles.td}>
+                    {/* ปุ่มดูรายละเอียด */}
+                    <button
+                      onClick={() => setSelectedOrder(order)}
+                      style={styles.viewButton}
+                    >
+                      ดูรายละเอียด
+                    </button>
+
+                    {/* ปุ่มเปลี่ยนสถานะ → เปิด dropdown */}
+                    {editingStatusId === order._id ? (
+                      <select
+                        value={order.status}
+                        onChange={(e) => {
+                          updateOrderStatus(order._id, e.target.value);
+                          setEditingStatusId(null);
+                        }}
+                        style={{
+                          ...styles.statusSelect,
+                          marginLeft: '8px'
+                        }}
+                      >
+                        {Object.keys(ORDER_STATUS).map((key) => (
+                          <option key={key} value={key}>
+                            {ORDER_STATUS[key].label}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <button
+                        onClick={() => setEditingStatusId(order._id)}
+                        style={{
+                          ...styles.statusButton,
+                          marginLeft: '8px'
+                        }}
+                      >
+                        เปลี่ยนสถานะ
+                      </button>
+                    )}
+
+                    {/* ปุ่ม ✓ เปลี่ยนเป็นเสร็จสิ้น */}
+                    <button
+                      onClick={() => updateOrderStatus(order._id, 'completed')}
+                      style={{
+                        ...styles.completeButton,
                         marginLeft: '8px'
                       }}
+                      title="ทำรายการเสร็จสิ้น"
+                    >
+                      ✓
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {filteredOrders.length === 0 && (
+            <div style={styles.emptyState}>
+              <p>ไม่พบคำสั่งซื้อ</p>
+            </div>
+          )}
+        </div>
+
+        {selectedOrder && (
+          <div style={styles.modal} onClick={() => setSelectedOrder(null)}>
+            <div style={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+              <div style={styles.modalHeader}>
+                <h2 style={styles.modalTitle}>รายละเอียดคำสั่งซื้อ</h2>
+                <button
+                  onClick={() => setSelectedOrder(null)}
+                  style={styles.closeButton}
+                >
+                  ×
+                </button>
+              </div>
+
+              <div style={styles.modalBody}>
+                <div style={styles.modalSection}>
+                  <h3 style={styles.sectionTitle}>ข้อมูลคำสั่งซื้อ</h3>
+                  <p>
+                    <strong>เลขที่:</strong> #{selectedOrder._id}
+                  </p>
+                  <p>
+                    <strong>วันที่:</strong> {formatDate(selectedOrder.createdAt)}
+                  </p>
+                  <div style={styles.statusControl}>
+                    <label>
+                      <strong>สถานะ:</strong>
+                    </label>
+                    <select
+                      value={selectedOrder.status}
+                      onChange={(e) =>
+                        updateOrderStatus(selectedOrder._id, e.target.value)
+                      }
+                      style={styles.statusSelect}
                     >
                       {Object.keys(ORDER_STATUS).map((key) => (
                         <option key={key} value={key}>
@@ -265,160 +342,86 @@ export default function AdminOrdersPage() {
                         </option>
                       ))}
                     </select>
-                  ) : (
-                    <button
-                      onClick={() => setEditingStatusId(order._id)}
-                      style={{
-                        ...styles.statusButton,
-                        marginLeft: '8px'
-                      }}
-                    >
-                      เปลี่ยนสถานะ
-                    </button>
-                  )}
+                  </div>
+                </div>
 
-                  {/* ปุ่ม ✓ เปลี่ยนเป็นเสร็จสิ้น */}
-                  <button
-                    onClick={() => updateOrderStatus(order._id, 'completed')}
-                    style={{
-                      ...styles.completeButton,
-                      marginLeft: '8px'
-                    }}
-                    title="ทำรายการเสร็จสิ้น"
-                  >
-                    ✓
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                <div style={styles.modalSection}>
+                  <h3 style={styles.sectionTitle}>ข้อมูลลูกค้า</h3>
+                  <p>
+                    <strong>ชื่อ:</strong> {selectedOrder.customerName}
+                  </p>
+                  <p>
+                    <strong>อีเมล:</strong> {selectedOrder.customerEmail}
+                  </p>
+                  <p>
+                    <strong>เบอร์โทร:</strong> {selectedOrder.customerPhone}
+                  </p>
+                  <p>
+                    <strong>ที่อยู่:</strong>
+                    <br />
+                    {selectedOrder.address.street}
+                    <br />
+                    อำเภอ{selectedOrder.address.district} จังหวัด
+                    {selectedOrder.address.province} {selectedOrder.address.postalCode}
+                  </p>
+                </div>
 
-        {filteredOrders.length === 0 && (
-          <div style={styles.emptyState}>
-            <p>ไม่พบคำสั่งซื้อ</p>
+                <div style={styles.modalSection}>
+                  <h3 style={styles.sectionTitle}>รายการสินค้า</h3>
+                  <table style={styles.itemTable}>
+                    <thead>
+                      <tr>
+                        <th style={styles.itemTh}>ขนาด</th>
+                        <th style={styles.itemTh}>จำนวน</th>
+                        <th style={styles.itemTh}>ราคา</th>
+                        <th style={styles.itemTh}>รวม</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {selectedOrder.items.map((item, index) => (
+                        <tr key={index}>
+                          <td style={styles.itemTd}>{item.size}</td>
+                          <td style={styles.itemTd}>{item.quantity}</td>
+                          <td style={styles.itemTd}>฿{item.price}</td>
+                          <td style={styles.itemTd}>
+                            ฿{(item.price * item.quantity).toLocaleString()}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {selectedOrder.notes && (
+                  <div style={styles.modalSection}>
+                    <h3 style={styles.sectionTitle}>หมายเหตุ</h3>
+                    <p style={styles.notes}>{selectedOrder.notes}</p>
+                  </div>
+                )}
+
+                <div style={styles.modalSection}>
+                  <h3 style={styles.sectionTitle}>สรุปยอด</h3>
+                  <div style={styles.summaryRow}>
+                    <span>ราคาเสื้อ:</span>
+                    <span>฿{selectedOrder.totalPrice.toLocaleString()}</span>
+                  </div>
+                  <div style={styles.summaryRow}>
+                    <span>ค่าจัดส่ง:</span>
+                    <span>฿{selectedOrder.shippingCost}</span>
+                  </div>
+                  <div style={styles.divider}></div>
+                  <div style={{ ...styles.summaryRow, fontWeight: 'bold', fontSize: '20px' }}>
+                    <span>รวมทั้งสิ้น:</span>
+                    <span style={{ color: '#667eea' }}>
+                      ฿{selectedOrder.grandTotal.toLocaleString()}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         )}
       </div>
-
-      {selectedOrder && (
-        <div style={styles.modal} onClick={() => setSelectedOrder(null)}>
-          <div style={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-            <div style={styles.modalHeader}>
-              <h2 style={styles.modalTitle}>รายละเอียดคำสั่งซื้อ</h2>
-              <button
-                onClick={() => setSelectedOrder(null)}
-                style={styles.closeButton}
-              >
-                ×
-              </button>
-            </div>
-
-            <div style={styles.modalBody}>
-              <div style={styles.modalSection}>
-                <h3 style={styles.sectionTitle}>ข้อมูลคำสั่งซื้อ</h3>
-                <p>
-                  <strong>เลขที่:</strong> #{selectedOrder._id}
-                </p>
-                <p>
-                  <strong>วันที่:</strong> {formatDate(selectedOrder.createdAt)}
-                </p>
-                <div style={styles.statusControl}>
-                  <label>
-                    <strong>สถานะ:</strong>
-                  </label>
-                  <select
-                    value={selectedOrder.status}
-                    onChange={(e) =>
-                      updateOrderStatus(selectedOrder._id, e.target.value)
-                    }
-                    style={styles.statusSelect}
-                  >
-                    {Object.keys(ORDER_STATUS).map((key) => (
-                      <option key={key} value={key}>
-                        {ORDER_STATUS[key].label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div style={styles.modalSection}>
-                <h3 style={styles.sectionTitle}>ข้อมูลลูกค้า</h3>
-                <p>
-                  <strong>ชื่อ:</strong> {selectedOrder.customerName}
-                </p>
-                <p>
-                  <strong>อีเมล:</strong> {selectedOrder.customerEmail}
-                </p>
-                <p>
-                  <strong>เบอร์โทร:</strong> {selectedOrder.customerPhone}
-                </p>
-                <p>
-                  <strong>ที่อยู่:</strong>
-                  <br />
-                  {selectedOrder.address.street}
-                  <br />
-                  อำเภอ{selectedOrder.address.district} จังหวัด
-                  {selectedOrder.address.province} {selectedOrder.address.postalCode}
-                </p>
-              </div>
-
-              <div style={styles.modalSection}>
-                <h3 style={styles.sectionTitle}>รายการสินค้า</h3>
-                <table style={styles.itemTable}>
-                  <thead>
-                    <tr>
-                      <th style={styles.itemTh}>ขนาด</th>
-                      <th style={styles.itemTh}>จำนวน</th>
-                      <th style={styles.itemTh}>ราคา</th>
-                      <th style={styles.itemTh}>รวม</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {selectedOrder.items.map((item, index) => (
-                      <tr key={index}>
-                        <td style={styles.itemTd}>{item.size}</td>
-                        <td style={styles.itemTd}>{item.quantity}</td>
-                        <td style={styles.itemTd}>฿{item.price}</td>
-                        <td style={styles.itemTd}>
-                          ฿{(item.price * item.quantity).toLocaleString()}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              {selectedOrder.notes && (
-                <div style={styles.modalSection}>
-                  <h3 style={styles.sectionTitle}>หมายเหตุ</h3>
-                  <p style={styles.notes}>{selectedOrder.notes}</p>
-                </div>
-              )}
-
-              <div style={styles.modalSection}>
-                <h3 style={styles.sectionTitle}>สรุปยอด</h3>
-                <div style={styles.summaryRow}>
-                  <span>ราคาเสื้อ:</span>
-                  <span>฿{selectedOrder.totalPrice.toLocaleString()}</span>
-                </div>
-                <div style={styles.summaryRow}>
-                  <span>ค่าจัดส่ง:</span>
-                  <span>฿{selectedOrder.shippingCost}</span>
-                </div>
-                <div style={styles.divider}></div>
-                <div style={{ ...styles.summaryRow, fontWeight: 'bold', fontSize: '20px' }}>
-                  <span>รวมทั้งสิ้น:</span>
-                  <span style={{ color: '#667eea' }}>
-                    ฿{selectedOrder.grandTotal.toLocaleString()}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
