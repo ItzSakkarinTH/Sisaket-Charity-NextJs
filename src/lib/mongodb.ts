@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 const MONGODB_URI = process.env.MONGODB_URI!;
 
 if (!MONGODB_URI) {
-  throw new Error('กรุณาตั้งค่า MONGODB_URI ใน .env.local');
+  throw new Error('กรุณาตั้งค่า MONGODB_URI ใน environment variables');
 }
 
 interface MongooseCache {
@@ -12,13 +12,10 @@ interface MongooseCache {
 }
 
 declare global {
-  var mongoose: MongooseCache;
+  var mongoose: MongooseCache | undefined;
 }
 
-let cached: MongooseCache = global.mongoose || {
-  conn: null,
-  promise: null,
-};
+let cached: MongooseCache = global.mongoose || { conn: null, promise: null };
 
 if (!global.mongoose) {
   global.mongoose = cached;
@@ -35,7 +32,7 @@ async function connectDB(): Promise<typeof mongoose> {
     };
 
     cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
-      console.log('✅ เชื่อมต่อ MongoDB สำเร็จ');
+      console.log('✅ เชื่อมต่อ MongoDB Atlas สำเร็จ');
       return mongoose;
     });
   }
@@ -44,6 +41,7 @@ async function connectDB(): Promise<typeof mongoose> {
     cached.conn = await cached.promise;
   } catch (e) {
     cached.promise = null;
+    console.error('❌ เชื่อมต่อ MongoDB ไม่สำเร็จ:', e);
     throw e;
   }
 
