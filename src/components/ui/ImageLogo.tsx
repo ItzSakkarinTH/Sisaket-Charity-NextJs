@@ -1,9 +1,23 @@
-"use client"; 
+"use client";
 
 import Image from "next/image";
 import { useState } from "react";
 
-export default function ImageLogo({ src, alt, width, height, className }) {
+interface ImageLogoProps {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  className?: string;
+}
+
+export default function ImageLogo({
+  src,
+  alt,
+  width,
+  height,
+  className,
+}: ImageLogoProps) {
   const [hasError, setHasError] = useState(false);
 
   return (
