@@ -3,12 +3,14 @@
 import { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import styles from './register.module.css';
 import ImageLogo from "../../components/ui/ImageLogo";
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [formData, setFormData] = useState({
-    name: '',
+    username: '',
     email: '',
     phone: '',
     password: '',
@@ -22,13 +24,41 @@ export default function RegisterPage() {
   const handleSubmit = async () => {
     setError('');
 
-    if (formData.password !== formData.confirmPassword) {
-      setError('รหัสผ่านไม่ตรงกัน');
+    // ตรวจสอบข้อมูลที่จำเป็น
+    if (!formData.username.trim()) {
+      setError('กรุณากรอกชื่อ-นามสกุล');
       return;
     }
 
-    if (formData.password.length < 8) {
-      setError('รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร');
+    if (!formData.email.trim()) {
+      setError('กรุณากรอกอีเมล');
+      return;
+    }
+
+    // ตรวจสอบรูปแบบอีเมล
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      setError('รูปแบบอีเมลไม่ถูกต้อง');
+      return;
+    }
+
+    if (!formData.phone.trim()) {
+      setError('กรุณากรอกเบอร์โทรศัพท์');
+      return;
+    }
+
+    if (!formData.password) {
+      setError('กรุณากรอกรหัสผ่าน');
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      setError('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร');
+      return;
+    }
+
+    if (formData.password !== formData.confirmPassword) {
+      setError('รหัสผ่านไม่ตรงกัน');
       return;
     }
 
@@ -43,14 +73,20 @@ export default function RegisterPage() {
 
       const data = await response.json();
 
-      if (!response.ok) throw new Error(data.error || 'เกิดข้อผิดพลาดในการลงทะเบียน');
+      if (!response.ok) {
+        throw new Error(data.error || data.message || 'เกิดข้อผิดพลาดในการลงทะเบียน');
+      }
 
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.data));
 
       alert('ลงทะเบียนสำเร็จ!');
+      
+      // เปลี่ยนเส้นทางไปหน้าแรก
+      router.push('/');
     } catch (err: any) {
       setError(err.message);
+      console.error('Registration error:', err);
     } finally {
       setLoading(false);
     }
@@ -127,13 +163,13 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          {/* Name */}
+          {/* Username */}
           <div className={styles.formGroup}>
             <label className={styles.label}>ชื่อ-นามสกุล</label>
             <input
               type="text"
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              value={formData.username}
+              onChange={(e) => setFormData({ ...formData, username: e.target.value })}
               className={styles.input}
               placeholder="กรอกชื่อ-นามสกุล"
             />
@@ -182,7 +218,7 @@ export default function RegisterPage() {
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
             </div>
-            <p className={styles.passwordHint}>รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร</p>
+            <p className={styles.passwordHint}>รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร</p>
           </div>
 
           {/* Confirm Password */}
