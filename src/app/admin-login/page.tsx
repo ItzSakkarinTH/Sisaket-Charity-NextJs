@@ -43,7 +43,7 @@ export default function AdminLoginPage() {
       if (loginResult.success) {
         localStorage.setItem('admin', JSON.stringify(loginResult.admin));
         alert(`ยินดีต้อนรับ ${loginResult.admin.name}!`);
-        // window.location.href = '/admin-dashboard';
+        window.location.href = '/admin-dashboard';
       } else {
         setError('อีเมลหรือรหัสผ่านไม่ถูกต้อง');
       }
