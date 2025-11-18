@@ -51,29 +51,53 @@ Logo โครงการ
 
 📁 โครงสร้างโปรเจค
 sakkarin-shirt-charity/
+
 ├── src/
+
 │   ├── app/
+
 │   │   ├── (auth)/
+
 │   │   │   ├── login/
+
 │   │   │   └── register/
+
 │   │   ├── (dashboard)/
+
 │   │   │   ├── dashboard/
+
 │   │   │   ├── orders/
+
 │   │   │   └── history/
+
 │   │   └── page.tsx
+
 │   ├── components/
+
 │   │   ├── Navbar.tsx
+
 │   │   └── ...
+
 │   ├── lib/
+
 │   │   ├── mongodb.ts
+
 │   │   └── jwt.ts
+
 │   └── models/
+
 │       ├── User.ts
+
 │       └── Order.ts
+
 ├── public/
+
 ├── .env.local
+
 ├── package.json
+
 └── tsconfig.json
+
 🛠️ การติดตั้ง
 ข้อกำหนดเบื้องต้น
 
