@@ -1,32 +1,38 @@
-/* login.module.css - Login Page */
+/* login.module.css - Login Page (ปรับพื้นหลังเหมือน register) */
 
+/* Background */
 .loginBackground {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+  background: linear-gradient(135deg, #faf5ff 0%, #eff6ff 50%, #fce7f3 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: 2rem 1rem;
   position: relative;
   overflow: hidden;
 }
 
 /* Decorative Background Dots */
-.container::before {
+.loginBackground::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image: 
-    radial-gradient(circle, rgba(30, 58, 138, 0.3) 1px, transparent 1px),
-    radial-gradient(circle, rgba(30, 58, 138, 0.2) 1px, transparent 1px),
-    radial-gradient(circle, rgba(30, 58, 138, 0.1) 1px, transparent 1px);
+    radial-gradient(circle, rgba(168, 85, 247, 0.4) 1px, transparent 1px),
+    radial-gradient(circle, rgba(168, 85, 247, 0.3) 1px, transparent 1px),
+    radial-gradient(circle, rgba(168, 85, 247, 0.2) 1px, transparent 1px);
   background-size: 50px 50px, 80px 80px, 120px 120px;
   background-position: 0 0, 40px 40px, 80px 80px;
 }
 
-.card {
+/* Card */
+.cardWrapper {
+  width: 100%;
   max-width: 28rem;
+}
+
+.card {
   width: 100%;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
@@ -51,45 +57,22 @@
   margin-bottom: 1rem;
 }
 
-.logoSvg {
-  position: absolute;
-  inset: 0;
-  display: flex;
+.logoIcon {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.3s ease;
 }
 
-.logoText {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: left;
+.logoIcon:hover {
+  transform: scale(1.05);
 }
 
-.logoTitle {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #1f2937;
-}
-
-.logoBadge {
-  font-size: 0.75rem;
-  background: linear-gradient(90deg, #1e3a8a 0%, #1e40af 100%);
-  color: white;
-  padding: 0.125rem 0.5rem;
-  border-radius: 0.25rem;
-  display: inline-block;
-}
-
-.logoSubtitle {
-  font-size: 0.75rem;
-  color: #6b7280;
-  margin-top: 0.125rem;
-}
-
-.logoLocation {
-  font-size: 0.75rem;
-  color: #9ca3af;
+.logoImage {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .title {
@@ -105,14 +88,14 @@
 }
 
 .link {
-  color: #1e3a8a;
+  color: #9333ea;
   font-weight: 500;
   cursor: pointer;
   transition: color 0.2s;
 }
 
 .link:hover {
-  color: #1e40af;
+  color: #7e22ce;
 }
 
 /* Error Message */
@@ -127,24 +110,22 @@
 }
 
 /* Form */
-.form {
+.formContainer {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  color: #9ca3af;
 }
 
 .formGroup {
   display: flex;
   flex-direction: column;
-  padding-bottom: 20px;
 }
 
 .label {
   display: block;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #252525;
+  color: #374151;
   margin-bottom: 0.5rem;
 }
 
@@ -153,7 +134,7 @@
   padding: 0.875rem 1rem;
   color: #374151;
   background-color: white;
-  border: 1px solid #acacac;
+  border: 1px solid #e5e7eb;
   border-radius: 0.75rem;
   font-size: 1rem;
   transition: all 0.2s;
@@ -162,7 +143,7 @@
 
 .input:focus {
   border-color: transparent;
-  box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.3);
+  box-shadow: 0 0 0 2px rgba(161, 161, 161, 0.5);
 }
 
 .input::placeholder {
@@ -171,7 +152,6 @@
 
 .inputWrapper {
   position: relative;
-
 }
 
 .inputWithIcon {
@@ -198,6 +178,7 @@
   color: #4b5563;
 }
 
+/* Password Hint */
 .passwordHint {
   font-size: 0.75rem;
   color: #6b7280;
@@ -207,7 +188,6 @@
 /* Buttons */
 .button {
   width: 100%;
-  padding-top: 10.875rem;
   padding: 0.875rem 1rem;
   border-radius: 0.75rem;
   font-weight: 600;
@@ -218,13 +198,13 @@
 }
 
 .buttonPrimary {
-  background: linear-gradient(90deg, #1e3a8a 0%, #1e40af 100%);
+  background: linear-gradient(90deg, #242424 0%, #000000 100%);
   color: white;
-  box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.3);
+  box-shadow: 0 10px 15px -3px rgba(39, 39, 39, 0.3);
 }
 
 .buttonPrimary:hover:not(:disabled) {
-  background: linear-gradient(90deg, #1e40af 0%, #2563eb 100%);
+  background: linear-gradient(90deg, #000000 0%, #474747 100%);
 }
 
 .buttonPrimary:disabled {
@@ -294,6 +274,10 @@
 
 /* Responsive */
 @media (max-width: 640px) {
+  .loginBackground {
+    padding: 1rem;
+  }
+
   .card {
     padding: 1.5rem;
   }
@@ -302,7 +286,15 @@
     font-size: 1.25rem;
   }
 
-  .logoTitle {
-    font-size: 1.125rem;
+  .logoImage {
+    max-width: 100px;
+  }
+  
+  .formContainer {
+    gap: 1rem;
+  }
+  
+  .formGroup {
+    gap: 0.75rem;
   }
 }

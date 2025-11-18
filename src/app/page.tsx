@@ -3,6 +3,10 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
+import ImageWithFallback from "../components/ui/ImageWithFallback";
+import ImageLogo from "../components/ui/ImageLogo";
+import styles from './page.module.css';
 
 export default function HomePage() {
   const router = useRouter();
@@ -12,161 +16,137 @@ export default function HomePage() {
   });
 
   useEffect(() => {
-    // ตรวจสอบว่า login แล้วหรือไม่
     const token = localStorage.getItem('token');
-    if (token) {
-      router.push('/dashboard');
-    }
-
-    // ดึงสถิติ (ถ้ามี API)
-    // fetchStats();
+    if (token) router.push('/dashboard');
   }, [router]);
 
   return (
-    <div style={styles.container}>
-      <div style={styles.hero}>
-        <div style={styles.heroContent}>
-          <h1 style={styles.title}>
-            เสื้อสู่ขวัญบ้าน บายศรีเมือง<br />
-            รุ่งเรือง 243 ปี
-          </h1>
-          <p style={styles.subtitle}>
-            หอการค้าจังหวัดศรีสะเกษร่วมกับบริษัทประชารัฐรักสามัคคีศรีสะเกษ (วิสาหกิจเพื่อสังคม) จำกัด<br />
-            จัดจำหน่ายเสื้อเฉลิมฉลองเมือง 243 ปี
-          </p>
-          
-          <div style={styles.infoBox}>
-            <p style={styles.infoText}>
-              💰 รายได้จากการขายเสื้อหลังหักค่าใช้จ่าย<br />
-              จะนำมาเป็นเงินจัดงาน สู่ขวัญบ้าน บายศรีเมือง รุ่งเรือง 243 ปี
-            </p>
-            <p style={styles.infoText}>
-              🚚 <strong>ค่าจัดส่ง:</strong> ตัวแรก 50 บาท ตัวถัดไปเพิ่มตัวละ 10 บาท
-            </p>
-          </div>
+    <div className={styles.container}>
 
-          <div style={styles.statsContainer}>
-            <div style={styles.statBox}>
-              <div style={styles.statNumber}>{stats.totalShirts}</div>
-              <div style={styles.statLabel}>เสื้อที่ขายได้ (รวมทั้งสิ้น)</div>
-            </div>
-            <div style={styles.statBox}>
-              <div style={styles.statNumber}>{stats.totalOrders}</div>
-              <div style={styles.statLabel}>จำนวนออร์เดอร์ (รวมทั้งสิ้น)</div>
+      {/* Header */}
+      <header className={styles.header}>
+        <div className={styles.headerContent}>
+          <div className={styles.logoSection}>
+            <div className={styles.logoContainer}>
+              <Link href="/">
+              <ImageLogo
+                src="/images/site-logo.png"
+                alt="หอการค้าจังหวัดศรีสะเกษ"
+                width={128}
+                height={40.5}
+                className={styles.logoImage}
+              />
+              </Link>
+
+              <div className={styles.logoText}>
+                <h2>หอการค้าจังหวัดศรีสะเกษ</h2>
+                <p>ร่วมกับบริษัทประชารัฐรักสามัคคีศรีสะเกษ</p>
+              </div>
             </div>
           </div>
 
-          <div style={styles.buttonGroup}>
-            <Link href="/login">
-              <button style={styles.primaryButton}>เข้าสู่ระบบ</button>
-            </Link>
-            <Link href="/register">
-              <button style={styles.secondaryButton}>ลงทะเบียน</button>
-            </Link>
+          {/* Stats dropdown */}
+          <div className={styles.headerRight}>
+            <div className={styles.statsDropdown}>
+              <div className={styles.mainStat}>
+                <span className={styles.statLabel}>เสื้อที่ขายได้</span>
+                <span className={styles.statValue}>{stats.totalShirts} ตัว</span>
+                <span className={styles.dropdownArrow}>▼</span>
+              </div>
+              <div className={styles.dropdownContent}>
+                <div className={styles.dropdownItem}>
+                  <span className={styles.dropdownLabel}>คำสั่งซื้อทั้งหมด</span>
+                  <span className={styles.dropdownValue}>{stats.totalOrders} ออร์เดอร์</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </header>
+
+      {/* Main Content */}
+      <main className={styles.mainContent}>
+        <div className={styles.singleSection}>
+          <div className={styles.contentLayout}>
+
+            {/* Image Section */}
+            <div className={styles.imageSection}>
+              <ImageWithFallback
+                src="/images/shirt_243_black.jpg"
+                alt="เสื้อ 243 ปี"
+                width={450}
+                height={600}
+                className={styles.shirtImage}
+              />
+            </div>
+
+            {/* Text Section */}
+            <div className={styles.textSection}>
+              <h1 className={styles.mainTitle}>เสื้อเฉลิมฉลองเมืองศรีสะเกษ 243 ปี</h1>
+              <div className={styles.subtitle}>
+                <p>โครงการ "สู่ขวัญบ้าน บายศรีเมือง รุ่งเรือง 243 ปี"</p>
+              </div>
+
+              <div className={styles.actionButtons}>
+                <Link href="/login">
+                  <button className={styles.primaryBtn}>
+                    <span>เข้าสู่ระบบเพื่อสั่งซื้อ</span>
+                  </button>
+                </Link>
+              </div>
+
+              {/* Info Cards */}
+              <div className={styles.projectInfo}>
+                <div className={styles.simpleCard}>
+                  <div className={styles.cardIcon}>
+                    <Image src="/icons/goal.png" alt="" width={32} height={32} />
+                  </div>
+                  <div>
+                    <h3>วัตถุประสงค์</h3>
+                    <p>หอการค้าจังหวัดศรีสะเกษร่วมกับบริษัทประชารัฐรักสามัคคีศรีสะเกษจัดจำหน่ายเสื้อเพื่อจัดงาน 243 ปี</p>
+                  </div>
+                </div>
+
+                <div className={styles.simpleCard}>
+                  <div className={styles.cardIcon}>
+                    <Image src="/icons/utilization.png" alt="" width={32} height={32} />
+                  </div>
+                  <div>
+                    <h3>การใช้ประโยชน์</h3>
+                    <p>รายได้หลังหักค่าใช้จ่าย ใช้สำหรับงานสู่ขวัญบ้าน บายศรีเมือง</p>
+                  </div>
+                </div>
+
+                <div className={styles.simpleCard}>
+                  <div className={styles.cardIcon}>
+                    <Image src="/icons/delivery-truck.png" alt="" width={32} height={32} />
+                  </div>
+                  <div>
+                    <h3>ค่าจัดส่ง</h3>
+                    <p>ตัวแรก 50 บาท ตัวต่อไป +10 บาท</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Stats Section */}
+              <h2 className={styles.statsTitle}>สถิติการจำหน่าย</h2>
+
+              <div className={styles.statsCards}>
+                <div className={styles.statsCard}>
+                  <h3>{stats.totalShirts} ตัว</h3>
+                  <p>เสื้อที่ขายได้</p>
+                </div>
+                <div className={styles.statsCard}>
+                  <h3>{stats.totalOrders} รายการ</h3>
+                  <p>จำนวนออร์เดอร์</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </main>
+
     </div>
   );
 }
-
-const styles: { [key: string]: React.CSSProperties } = {
-  container: {
-    minHeight: '100vh',
-    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '20px',
-  },
-  hero: {
-    maxWidth: '900px',
-    width: '100%',
-  },
-  heroContent: {
-    background: 'white',
-    borderRadius: '20px',
-    padding: '60px 40px',
-    boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
-    textAlign: 'center',
-  },
-  title: {
-    fontSize: '48px',
-    fontWeight: 'bold',
-    color: '#2d3748',
-    marginBottom: '20px',
-    lineHeight: '1.2',
-  },
-  subtitle: {
-    fontSize: '18px',
-    color: '#4a5568',
-    marginBottom: '40px',
-    lineHeight: '1.6',
-  },
-  infoBox: {
-    background: '#f7fafc',
-    padding: '30px',
-    borderRadius: '15px',
-    marginBottom: '40px',
-    border: '2px solid #e2e8f0',
-  },
-  infoText: {
-    fontSize: '16px',
-    color: '#2d3748',
-    lineHeight: '1.8',
-    marginBottom: '15px',
-  },
-  statsContainer: {
-    display: 'flex',
-    gap: '30px',
-    marginBottom: '40px',
-    justifyContent: 'center',
-    flexWrap: 'wrap',
-  },
-  statBox: {
-    flex: '1',
-    minWidth: '200px',
-    padding: '30px',
-    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    borderRadius: '15px',
-    color: 'white',
-  },
-  statNumber: {
-    fontSize: '48px',
-    fontWeight: 'bold',
-    marginBottom: '10px',
-  },
-  statLabel: {
-    fontSize: '16px',
-    opacity: 0.9,
-  },
-  buttonGroup: {
-    display: 'flex',
-    gap: '20px',
-    justifyContent: 'center',
-    flexWrap: 'wrap',
-  },
-  primaryButton: {
-    padding: '16px 48px',
-    fontSize: '18px',
-    fontWeight: 'bold',
-    color: 'white',
-    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    border: 'none',
-    borderRadius: '50px',
-    cursor: 'pointer',
-    transition: 'transform 0.2s, box-shadow 0.2s',
-    boxShadow: '0 4px 15px rgba(102, 126, 234, 0.4)',
-  },
-  secondaryButton: {
-    padding: '16px 48px',
-    fontSize: '18px',
-    fontWeight: 'bold',
-    color: '#667eea',
-    background: 'white',
-    border: '2px solid #667eea',
-    borderRadius: '50px',
-    cursor: 'pointer',
-    transition: 'transform 0.2s, box-shadow 0.2s',
-  },
-};
