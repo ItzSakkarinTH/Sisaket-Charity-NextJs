@@ -45,10 +45,6 @@ Logo โครงการ
 
 
 
-
-
-
-
 📁 โครงสร้างโปรเจค
 sakkarin-shirt-charity/
 
@@ -98,46 +94,12 @@ sakkarin-shirt-charity/
 
 └── tsconfig.json
 
-🛠️ การติดตั้ง
 ข้อกำหนดเบื้องต้น
 
 Node.js (v18 หรือสูงกว่า)
 npm หรือ yarn
 MongoDB Atlas Account
 
-ขั้นตอนการติดตั้ง
-
-Clone โปรเจค
-
-bashgit clone <repository-url>
-cd sakkarin-shirt-charity
-
-ติดตั้ง Dependencies
-
-bashnpm install
-# หรือ
-yarn install
-
-ตั้งค่า Environment Variables
-
-สร้างไฟล์ .env.local และเพิ่มค่าต่อไปนี้:
-env# MongoDB
-MONGODB_URI=your_mongodb_atlas_connection_string
-
-# JWT
-JWT_SECRET=your_jwt_secret_key
-JWT_EXPIRES_IN=7d
-
-# Google OAuth
-GOOGLE_CLIENT_ID=your_google_client_id
-GOOGLE_CLIENT_SECRET=your_google_client_secret
-
-# Next Auth
-NEXTAUTH_URL=http://localhost:3000
-NEXTAUTH_SECRET=your_nextauth_secret
-
-# App
-NEXT_PUBLIC_APP_URL=http://localhost:3000
 
 รันโปรเจค
 
@@ -150,53 +112,8 @@ npm run build
 
 npm start
 
-เปิดเบราว์เซอร์ที่ http://localhost:3000
+เปิดเบราว์เซอร์ที่ https://sisaket-charity-next-js.vercel.app/
 
-📊 ฐานข้อมูล Schema
-
-Users Collection
-
-typescript{
-
-  username: string;
-  
-  email: string;
-  
-  phoneNumber: string;
-  
-  password: string; // hashed
-  
-  role: "user" | "admin";
-  
-  googleId?: string;
-  
-  createdAt: Date;
-  
-  updatedAt: Date;
-  
-}
-
-Orders Collection
-
-typescript{
-
-  userId: ObjectId;
-  
-  items: [{
-  
-    shirtId: ObjectId;
-    
-    quantity: number;
-    
-    price: number;
-    
-  }];
-  
-  totalAmount: number;
-  status: "pending" | "processing" | "completed" | "cancelled";
-  createdAt: Date;
-  updatedAt: Date;
-}
 🔒 การทำงานของระบบ Authentication
 
 การลงทะเบียน: ข้อมูลผู้ใช้จะถูกเข้ารหัสด้วย bcrypt ก่อนบันทึกลง MongoDB
