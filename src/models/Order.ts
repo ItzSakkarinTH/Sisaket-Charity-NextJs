@@ -104,18 +104,18 @@ const OrderSchema = new Schema<IOrder, OrderModel>(
     },
     totalPrice: {
       type: Number,
-      required: true,
       min: 0,
+      default: 0,
     },
     shippingCost: {
       type: Number,
-      required: true,
       min: 0,
+      default: 0,
     },
     grandTotal: {
       type: Number,
-      required: true,
       min: 0,
+      default: 0,
     },
     status: {
       type: String,
