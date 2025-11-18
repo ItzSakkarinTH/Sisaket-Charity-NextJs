@@ -145,29 +145,53 @@ bash# Development mode
 npm run dev
 
 # Production build
+
 npm run build
+
 npm start
+
 เปิดเบราว์เซอร์ที่ http://localhost:3000
+
 📊 ฐานข้อมูล Schema
+
 Users Collection
+
 typescript{
+
   username: string;
+  
   email: string;
+  
   phoneNumber: string;
+  
   password: string; // hashed
+  
   role: "user" | "admin";
+  
   googleId?: string;
+  
   createdAt: Date;
+  
   updatedAt: Date;
+  
 }
+
 Orders Collection
+
 typescript{
+
   userId: ObjectId;
+  
   items: [{
+  
     shirtId: ObjectId;
+    
     quantity: number;
+    
     price: number;
+    
   }];
+  
   totalAmount: number;
   status: "pending" | "processing" | "completed" | "cancelled";
   createdAt: Date;
