@@ -62,6 +62,8 @@ export default function AdminOrdersPage() {
   const [error, setError] = useState('');
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [filterStatus, setFilterStatus] = useState('all');
+  
+  const [editingStatusId, setEditingStatusId] = useState<string | null>(null);
 
   useEffect(() => {
     // ตรวจสอบสิทธิ์ admin
@@ -236,11 +238,55 @@ export default function AdminOrdersPage() {
                 </td>
                 <td style={styles.td}>{formatDate(order.createdAt)}</td>
                 <td style={styles.td}>
+                  {/* ปุ่มดูรายละเอียด */}
                   <button
                     onClick={() => setSelectedOrder(order)}
                     style={styles.viewButton}
                   >
                     ดูรายละเอียด
+                  </button>
+
+                  {/* ปุ่มเปลี่ยนสถานะ → เปิด dropdown */}
+                  {editingStatusId === order._id ? (
+                    <select
+                      value={order.status}
+                      onChange={(e) => {
+                        updateOrderStatus(order._id, e.target.value);
+                        setEditingStatusId(null);
+                      }}
+                      style={{
+                        ...styles.statusSelect,
+                        marginLeft: '8px'
+                      }}
+                    >
+                      {Object.keys(ORDER_STATUS).map((key) => (
+                        <option key={key} value={key}>
+                          {ORDER_STATUS[key].label}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <button
+                      onClick={() => setEditingStatusId(order._id)}
+                      style={{
+                        ...styles.statusButton,
+                        marginLeft: '8px'
+                      }}
+                    >
+                      เปลี่ยนสถานะ
+                    </button>
+                  )}
+
+                  {/* ปุ่ม ✓ เปลี่ยนเป็นเสร็จสิ้น */}
+                  <button
+                    onClick={() => updateOrderStatus(order._id, 'completed')}
+                    style={{
+                      ...styles.completeButton,
+                      marginLeft: '8px'
+                    }}
+                    title="ทำรายการเสร็จสิ้น"
+                  >
+                    ✓
                   </button>
                 </td>
               </tr>
@@ -616,4 +662,22 @@ const styles: { [key: string]: React.CSSProperties } = {
     background: '#e2e8f0',
     margin: '12px 0',
   },
+  statusButton: {
+  padding: '6px 12px',
+  borderRadius: '6px',
+  border: 'none',
+  cursor: 'pointer',
+  fontSize: '14px',
+},
+
+completeButton: {
+  padding: '6px 10px',
+  background: '#38a169',
+  color: '#fff',
+  border: 'none',
+  borderRadius: '6px',
+  fontWeight: 'bold',
+  cursor: 'pointer',
+  fontSize: '16px',
+},
 };
