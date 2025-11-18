@@ -43,7 +43,7 @@ export async function GET(request: NextRequest) {
       totalRevenue: orders
         .filter((o) => o.status !== 'cancelled')
         .reduce((sum, o) => sum + o.grandTotal, 0),
-      totalQuantity: orders
+      totalShirts: orders
         .filter((o) => o.status !== 'cancelled')
         .reduce((sum, o) => {
           return (
